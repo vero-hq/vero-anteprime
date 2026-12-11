@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Gestão de Cidadania · Escritório</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f3f4;--card:#fff;--ink:#1d1a1c;--mute:#6d6468;--line:#e9e2e4;--bur:#7a1f2b;--bur2:#5e1621;--soft:#f6ecee;--ok:#0f7a64;--okb:#e3f4ef;--wait:#9a5800;--waitb:#fdf0dc;--inf:#2457a6;--infb:#e8effb}
 *{box-sizing:border-box;min-width:0}
@@ -82,6 +82,32 @@ td strong{display:block}td small{color:var(--mute);font-size:12px}
 .sw{width:46px;height:26px;min-height:26px;border-radius:20px;background:var(--line);position:relative;padding:0;flex:none}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
 .sw.on{background:var(--ok)}.sw.on::after{left:23px}
+
+.cli{color:#fff;opacity:.8;font-size:13px;text-decoration:underline;margin:0 6px 10px}
+.rx{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.rxd{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.rxd:first-of-type{border:0}
+.rxd .ic{width:38px;height:44px;border-radius:6px;background:#fbf7ee;border:1px solid #e6dcc6;display:grid;place-items:center;font-size:16px;flex:none}
+.rxd div{flex:1}.rxd b{display:block;font-size:14px;line-height:1.3}.rxd small{color:var(--mute);font-size:12px}
+.rxd .pb{height:4px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}.rxd .pb i{display:block;height:100%;width:0;background:var(--inf);transition:width .45s}
+.go{background:linear-gradient(135deg,#7a1f2b,#a3324a);color:#fff;width:100%;min-height:50px;font-size:16px;margin-top:14px;box-shadow:0 8px 24px -8px rgba(122,31,43,.6)}
+.go:disabled{opacity:.6;cursor:default}
+.empty{text-align:center;color:var(--mute);padding:40px 20px}.empty b{display:block;color:var(--ink);font-size:17px;margin:10px 0 4px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.sum div{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--mute)}.sum b{display:block;font-size:22px;color:var(--ink)}
+.fd{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;animation:fin .4s both}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fd .tp{display:flex;gap:10px;align-items:flex-start}.fd .tp b{flex:1;font-size:15px;line-height:1.3}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0 10px}
+.paper{background:#fbf7ee repeating-linear-gradient(transparent 0 27px,#ece3cf 27px 28px);border:1px solid #e6dcc6;border-radius:8px;padding:8px 12px 10px}
+.paper small{display:block;font-size:11px;color:#8a7a5c;font-family:"Plus Jakarta Sans",sans-serif;margin-bottom:2px}
+.paper p{margin:0;font-family:Caveat,cursive;font-size:24px;line-height:28px;color:#2c2a5a}
+.paper mark{background:none;color:inherit;border-radius:4px;box-shadow:0 0 0 2px #c0392b;padding:0 3px}
+.paper.okp mark{box-shadow:0 0 0 2px #0f7a64}
+.todo2{font-size:13px;background:var(--bg);border-radius:10px;padding:10px 12px}.todo2 b{color:var(--bur)}
+.t-r{background:#fde7e4;color:#b42318}
+.rxa{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.rxa button{flex:1 1 200px}
+.p1{background:var(--bur);color:#fff}.p2{background:var(--soft);color:var(--bur)}
+@media(max-width:900px){.rx,.cmp{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* toast + tour */
 .toast{position:fixed;right:20px;top:20px;background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(40,10,20,.18);padding:12px 16px;max-width:360px;font-size:13px;transform:translateY(-160%);opacity:0;transition:transform .4s,opacity .3s;z-index:20}
 .toast.show{transform:none;opacity:1}.toast b{display:block;color:var(--ok);font-size:12px}
@@ -101,9 +127,11 @@ td strong{display:block}td small{color:var(--mute);font-size:12px}
     <a href="#painel" data-v="painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Painel</a>
     <a href="#processos" data-v="processos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Processos</a>
     <a href="#familia" data-v="familia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.4.2 4 1.7 4.6 4.5"/></svg>Ficha da família</a>
+    <a href="#raiox" data-v="raiox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Raio-X com IA</a>
     <a href="#automacoes" data-v="automacoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Automações</a>
   </nav>
   <div class="sp"></div>
+  <a class="cli" id="cli" href="../cliente/">Ver o portal do cliente →</a>
   <button class="pres" id="tourBtn">▶ Apresentar</button>
   <p class="pw">Dados de demonstração</p>
 </aside>
@@ -141,6 +169,16 @@ td strong{display:block}td small{color:var(--mute);font-size:12px}
   </div>
 </section>
 
+
+<!-- RAIO-X -->
+<section class="view" id="v-raiox">
+  <div class="hd"><div><h1>Raio-X dos documentos</h1><p>A IA lê as certidões da família e aponta divergências antes do consulado ou do tribunal.</p></div></div>
+  <div class="rx">
+    <div class="card" id="rxdocs"><h2>Família Zanella · 6 certidões</h2><div id="rxl"></div><button class="go" id="rxgo">✦ Analisar com IA</button></div>
+    <div class="card" id="rxpanel"><div id="rxr"></div></div>
+  </div>
+</section>
+
 <!-- AUTOMAÇÕES -->
 <section class="view" id="v-automacoes">
   <div class="hd"><div><h1>Automações de WhatsApp</h1><p>Mensagens que saem sozinhas, no momento certo, com o nome do cliente</p></div></div>
@@ -156,10 +194,10 @@ td strong{display:block}td small{color:var(--mute);font-size:12px}
 {
 const qs=new URLSearchParams(location.search),ORG=(qs.get("empresa")||"Sua Assessoria").slice(0,40);
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-$("#org").textContent=ORG;$("#av").textContent=ORG.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();document.title=ORG+" · Gestão de Cidadania";
+$("#org").textContent=ORG;$("#av").textContent=ORG.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();document.title=ORG+" · Gestão de Cidadania";if(qs.get("empresa"))$("#cli").href+="?empresa="+encodeURIComponent(ORG);
 const PH=["Análise","Documentos","Tradução e apostila","Protocolo","Aguardando decisão","Reconhecida","Passaporte"];
 const D0=["Certidão de nascimento italiana do antenato","Certidão de casamento do antenato","Certidões brasileiras da linha","Certidão negativa de naturalização","Traduções juramentadas","Apostilas de Haia","Documentos pessoais dos requerentes"];
-const F=[["ros","Família Rossetto","Mariana Rossetto",3,1,"Judicial · Tribunal de Veneza","Giuseppe Rossetto · Feltre (BL)"],["bor","Família Bortolin","Paulo Bortolin",6,4,"Judicial · Tribunal de Veneza","Luigi Bortolin · Treviso"],["zan","Família Zanella","Cláudia Zanella",4,2,"Judicial · Tribunal de Roma","Teresa Zanella · Vicenza"],["mor","Família Moretti","Ricardo Moretti",2,3,"Administrativa · Comune","Pietro Moretti · Mantova"],["fer","Família Ferrante","Juliana Ferrante",5,5,"Judicial · Tribunal de Napoli","Carmine Ferrante · Salerno"],["dal","Família Dal Pra","Bruno Dal Pra",1,0,"A definir","Antonio Dal Pra · Belluno"],["cap","Família Cappelletti","Sílvia Cappelletti",8,1,"Judicial · Tribunal de Veneza","Giovanni Cappelletti · Padova"],["tof","Família Toffoli","Marcos Toffoli",3,2,"Judicial · Tribunal de Veneza","Angelo Toffoli · Udine"],["laz","Família Lazzari","Renata Lazzari",4,4,"Judicial · Tribunal de Roma","Mario Lazzari · Cremona"],["gas","Família Gasparini","Felipe Gasparini",2,6,"Administrativa · Consulado","Lucia Gasparini · Parma"]]
+const F=[["ros","Família Rossetto","Mariana Rossetto",3,1,"Judicial · Tribunal de Veneza","Giuseppe Rossetto · Feltre (BL)"],["bor","Família Bortolin","Paulo Bortolin",6,4,"Judicial · Tribunal de Veneza","Luigi Bortolin · Treviso"],["zan","Família Zanella","Cláudia Zanella",4,2,"Judicial · Tribunal de Roma","Bortolo Zanella · Vicenza"],["mor","Família Moretti","Ricardo Moretti",2,3,"Administrativa · Comune","Pietro Moretti · Mantova"],["fer","Família Ferrante","Juliana Ferrante",5,5,"Judicial · Tribunal de Napoli","Carmine Ferrante · Salerno"],["dal","Família Dal Pra","Bruno Dal Pra",1,0,"A definir","Antonio Dal Pra · Belluno"],["cap","Família Cappelletti","Sílvia Cappelletti",8,1,"Judicial · Tribunal de Veneza","Giovanni Cappelletti · Padova"],["tof","Família Toffoli","Marcos Toffoli",3,2,"Judicial · Tribunal de Veneza","Angelo Toffoli · Udine"],["laz","Família Lazzari","Renata Lazzari",4,4,"Judicial · Tribunal de Roma","Mario Lazzari · Cremona"],["gas","Família Gasparini","Felipe Gasparini",2,6,"Administrativa · Consulado","Lucia Gasparini · Parma"]]
  .map(([id,n,c,p,ph,via,ant])=>({id,n,c,p,ph,via,ant,
    docs:D0.map((d,i)=>{const r=i<ph+2?"ok":i===ph+2?"i":"w";return{d,s:r}}),
    log:[["05/12","Fase atual: "+PH[ph]],["14/11","Documentos conferidos pela equipe"],["02/10","Contrato assinado · "+p+" requerente"+(p>1?"s":"")]]}));
@@ -174,7 +212,7 @@ const now=()=>{const d=new Date();return "Hoje "+String(d.getHours()).padStart(2
 function painel(){const pend=F.reduce((a,f)=>a+f.docs.filter(x=>x.s==="w").length,0);
  $("#kpis").innerHTML=[["Processos ativos",148,"+9 este mês"],["Documentos com o cliente",pend*3,"lembretes automáticos ligados"],["Perguntas de status evitadas",saved,"o cliente vê tudo no portal"],["Horas da equipe economizadas",Math.round(saved*9/60)+"h","≈ 9 min por pergunta"]]
   .map(k=>`<div class="card kpi"><span>${k[0]}</span><b>${k[1]}</b><em>${k[2]}</em></div>`).join("");
- const att=[["#a35d00","Família Cappelletti","2 documentos com o cliente há 9 dias","cap"],["#2457a6","Família Rossetto","Certidão de Feltre: prazo do Comune vence em 6 dias","ros"],["#7a1f2b","Família Bortolin","Sentença prevista para janeiro · avisar a família","bor"],["#0f7a64","Família Ferrante","Cidadania reconhecida · iniciar AIRE e passaporte","fer"]];
+ const att=[["#7a1f2b","Família Zanella","Certidões completas: rodar o Raio-X com IA antes da tradução","rx"],["#a35d00","Família Cappelletti","2 documentos com o cliente há 9 dias","cap"],["#2457a6","Família Rossetto","Certidão de Feltre: prazo do Comune vence em 6 dias","ros"],["#7a1f2b","Família Bortolin","Sentença prevista para janeiro · avisar a família","bor"],["#0f7a64","Família Ferrante","Cidadania reconhecida · iniciar AIRE e passaporte","fer"]];
  $("#attl").innerHTML=att.map(a=>`<li><i class="dot" style="background:${a[0]}"></i><span><b>${a[1]}</b><small>${a[2]}</small></span><button class="lnk" data-open="${a[3]}">Abrir</button></li>`).join("");
  const mx=Math.max(...PH.map((_,i)=>F.filter(f=>f.ph===i).length*14+3));
  $("#hbars").innerHTML=PH.map((p,i)=>{const n=F.filter(f=>f.ph===i).length*14+3;return `<div class="hb"><span>${p}</span><div class="t"><i style="width:${n/mx*100}%"></i></div><b>${n}</b></div>`}).join("")}
@@ -194,19 +232,44 @@ function ficha(){const f=F.find(x=>x.id===sel),nx=PH[f.ph+1];
  $("#adv").textContent=nx?"Avançar para "+nx:"Concluído";$("#adv").disabled=!nx;
  $("#tl").innerHTML=f.log.map(l=>`<li><time>${esc(l[0])}</time>${esc(l[1])}</li>`).join("")}
 
-const R=[["Mudança de fase","Sempre que a equipe avança uma fase, o cliente é avisado.","Olá {nome}! Seu processo avançou para “{fase}”. Acompanhe pelo portal.",1],["Documento pendente há 7 dias","Lembrete gentil, sem a equipe precisar cobrar.","Oi {nome}! Para seguir, ainda falta: {documento}. Envie a foto direto pelo portal.",1],["Documento recebido","Confirmação na hora, o cliente para de perguntar se chegou.","Recebemos seu documento “{documento}”. Obrigado!",1],["Atualização mensal","Mesmo quando nada muda, o cliente sabe que o processo está andando.","Oi {nome}! Seu processo segue em “{fase}”. Próximo passo previsto: {proximo}.",0]];
+const R=[["Assistente com IA no WhatsApp, 24 horas","O cliente pergunta “como está meu processo?” e a IA responde com os dados reais da família. O que ela não souber, passa para a equipe.","Seu processo está em “Busca de documentos” (38%). Aguardamos a certidão do bisavô, pedida ao Comune di Feltre em 02/12. Da sua parte, falta: RG e CPF.",1],["Mudança de fase","Sempre que a equipe avança uma fase, o cliente é avisado.","Olá {nome}! Seu processo avançou para “{fase}”. Acompanhe pelo portal.",1],["Documento pendente há 7 dias","Lembrete gentil, sem a equipe precisar cobrar.","Oi {nome}! Para seguir, ainda falta: {documento}. Envie a foto direto pelo portal.",1],["Documento recebido","Confirmação na hora, o cliente para de perguntar se chegou.","Recebemos seu documento “{documento}”. Obrigado!",1],["Atualização mensal","Mesmo quando nada muda, o cliente sabe que o processo está andando.","Oi {nome}! Seu processo segue em “{fase}”. Próximo passo previsto: {proximo}.",0]];
 function automacoes(){$("#rules").innerHTML=R.map((r,i)=>`<div class="rule"><div><b>${r[0]}</b><p>${r[1]}</p><q>${esc(r[2])}</q></div><button class="sw${r[3]?" on":""}" data-sw="${i}" aria-label="Ligar ou desligar: ${r[0]}" aria-pressed="${!!r[3]}"></button></div>`).join("")}
 
+
+const RXD=[["🇮🇹","Atto di nascita · Bortolo Zanella","Comune di Vicenza, 1881"],["📜","Certidão de casamento · Bartolomeu e Rosa","Bento Gonçalves, 1906"],["📜","Certidão de nascimento · Ângelo (avô)","Bento Gonçalves, 1910"],["📜","Certidão de casamento · Ângelo e Iracema","Bento Gonçalves, 1936"],["📜","Certidão de nascimento · Luiz (pai)","Porto Alegre, 1948"],["📜","Certidão de nascimento · Cláudia","Porto Alegre, 1979"]];
+const RXF=[
+ ["r","Crítica","Sobrenome do antenato com grafia diferente",["Atto di nascita · Vicenza, 1881","Bortolo <mark>Zanella</mark>"],["Casamento · Bento Gonçalves, 1906","Bartolomeu <mark>Zanela</mark>"],"Retificar a certidão de casamento de 1906 para “Zanella” no Registro Civil de Bento Gonçalves."],
+ ["r","Crítica","Sobrenome do pai da requerente com grafia diferente",["Nascimento · Ângelo, 1910","Ângelo <mark>Zanella</mark>"],["Nascimento · Luiz, 1948","filho de Angelo <mark>Zanela</mark>"],"Retificar a certidão de nascimento de Luiz (1948) no Registro Civil de Porto Alegre."],
+ ["w","Atenção","Nome do antenato traduzido para o português",["Atto di nascita · 1881","<mark>Bortolo</mark> Zanella"],["Casamento · 1906","<mark>Bartolomeu</mark> Zanela"],"Pais, local e data batem nos dois documentos. A equipe decide entre retificar ou justificar a correspondência na petição."],
+ ["w","Atenção","Sobrenome da bisavó com grafia diferente",["Casamento · 1906","Rosa <mark>Fabris</mark>"],["Nascimento · Ângelo, 1910","mãe Rosa <mark>Fabbris</mark>"],"Padronizar a grafia pela certidão mais antiga após conferência."],
+ ["w","Atenção","Idade do antenato não bate com a data de nascimento",["Atto di nascita · 1881","nato il <mark>2 novembre 1881</mark>"],["Casamento · 1906","com <mark>22 anos</mark> de idade"],"Em 1906 ele teria 24 anos. Divergência comum em registros antigos: avaliar se é preciso retificar."],
+ ["o","Confere","Filiação do antenato é a mesma nos documentos",["Atto di nascita · 1881","figlio di <mark>Giovanni e Lucia</mark>"],["Casamento · 1906","filho de <mark>João e Luzia</mark>"],"Nada a fazer. Os pais estão corretos, com nomes traduzidos."]];
+const rx={st:"idle",n:0};
+function raiox(){
+ $("#rxl").innerHTML=RXD.map((d,i)=>{const read=rx.st==="done"||i<rx.n,cur=rx.st==="run"&&i===rx.n;
+  return `<div class="rxd"><div class="ic">${d[0]}</div><div><b>${esc(d[1])}</b><small>${esc(d[2])} · ${read?"lida pela IA ✓":cur?"lendo…":"aguardando análise"}</small><div class="pb"><i style="width:${read?100:cur?60:0}%"></i></div></div></div>`}).join("");
+ const g=$("#rxgo");g.disabled=rx.st==="run";g.textContent=rx.st==="run"?"Lendo as certidões…":rx.st==="done"?"✦ Analisar de novo":"✦ Analisar com IA";
+ if(rx.st!=="done"){$("#rxr").innerHTML=`<div class="empty"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#7a1f2b" stroke-width="1.5"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/></svg><b>${rx.st==="run"?"A IA está comparando nomes, datas e filiações…":"Pronto para analisar"}</b>${rx.st==="run"?"Isso leva poucos segundos.":"A IA compara todos os campos entre as 6 certidões e aponta o que pode travar o processo."}</div>`;return}
+ const c=t=>RXF.filter(f=>f[0]===t).length;
+ $("#rxr").innerHTML=`<div class="sum"><div><b>6</b>certidões lidas</div><div><b>31</b>campos comparados</div><div><b style="color:#b42318">${c("r")}</b>críticas</div><div><b style="color:var(--wait)">${c("w")}</b>de atenção</div></div>`+
+ RXF.map((f,i)=>`<div class="fd" style="animation-delay:${i*.12}s"><div class="tp"><b>${f[2]}</b><span class="tag ${f[0]==="r"?"t-r":f[0]==="w"?"t-w":"t-ok"}">${f[1]}</span></div>
+ <div class="cmp"><div class="paper${f[0]==="o"?" okp":""}"><small>${f[3][0]}</small><p>${f[3][1]}</p></div><div class="paper${f[0]==="o"?" okp":""}"><small>${f[4][0]}</small><p>${f[4][1]}</p></div></div>
+ <div class="todo2"><b>O que fazer:</b> ${f[5]}</div></div>`).join("")+
+ `<div class="rxa"><button class="p1" id="rxret">Gerar pedidos de retificação (2)</button><button class="p2" id="rxcli">Avisar a família no WhatsApp</button></div>`}
+function scan(){rx.st="run";rx.n=0;raiox();const tick=()=>{rx.n++;if(rx.n>=RXD.length){setTimeout(()=>{rx.st="done";raiox()},500);return}raiox();setTimeout(tick,420)};setTimeout(tick,420)}
 function toast(t){const e=$("#toast");e.innerHTML=`<b>WhatsApp enviado</b>${esc(t)}`;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),4000)}
-function show(v){if(!["painel","processos","familia","automacoes"].includes(v))v="painel";
+function show(v){if(!["painel","processos","familia","raiox","automacoes"].includes(v))v="painel";
  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
- ({painel,processos,familia:ficha,automacoes})[v]();scrollTo(0,0)}
+ ({painel,processos,familia:ficha,raiox,automacoes})[v]();scrollTo(0,0)}
 const route=()=>show(location.hash.slice(1));addEventListener("hashchange",route);
 const go=v=>{if(location.hash==="#"+v)show(v);else location.hash=v};
 
-document.addEventListener("click",e=>{const t=e.target.closest("[data-open],[data-go],[data-f],[data-rem],[data-sw],#adv");if(!t)return;
- if(t.dataset.open){sel=t.dataset.open;go("familia")}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-open],[data-go],[data-f],[data-rem],[data-sw],#adv,#rxgo,#rxret,#rxcli");if(!t)return;
+ if(t.id==="rxgo"){scan();return}
+ if(t.id==="rxret"){toast("2 minutas de retificação geradas e enviadas para a pasta da Família Zanella (cartórios de Bento Gonçalves e Porto Alegre).");return}
+ if(t.id==="rxcli"){toast("Oi Cláudia! Encontramos 2 grafias diferentes do sobrenome Zanella nas certidões. Já estamos cuidando das retificações, sem custo de retrabalho para você.");return}
+ if(t.dataset.open==="rx")go("raiox");else if(t.dataset.open){sel=t.dataset.open;go("familia")}
  else if(t.dataset.go)go(t.dataset.go);
  else if(t.dataset.f!==undefined){filter=+t.dataset.f;processos()}
  else if(t.dataset.rem){const f=F.find(x=>x.id===sel),d=f.docs[+t.dataset.rem].d,m=`Oi ${first(f)}! Para seguir, ainda falta: ${d}. Envie a foto direto pelo portal.`;f.log.unshift([now(),"Lembrete enviado: "+d]);ficha();toast(m)}
@@ -220,11 +283,13 @@ const T=[["painel","#kpis","Este é o painel da assessoria: processos ativos, do
  ["processos","#rows","Todas as famílias num só lugar, com fase, progresso e pendências. Acabou a planilha e o grupo de WhatsApp."],
  ["familia","#docbox","A ficha da família: checklist de documentos com status. O que está com o cliente aparece em amarelo, e “Lembrar” cobra por WhatsApp."],
  ["familia","#advbox","Ao avançar a fase, o cliente recebe esta mensagem na hora, e o portal dele se atualiza sozinho. Experimente clicar."],
+ ["raiox","#rxdocs","O diferencial: antes de traduzir, a IA lê todas as certidões e compara nomes, datas e filiações. Clique em “Analisar com IA”."],
+ ["raiox","#rxpanel","Em segundos ela aponta o que travaria o processo no tribunal, mostra onde está cada erro e já diz qual retificação pedir e em qual cartório."],
  ["automacoes","#rules","As automações trabalham por vocês: lembretes, confirmações e atualizações mensais, com o nome do cliente."],
  ["painel","#kpis","Resultado: menos tempo respondendo status, menos processo parado e clientes que indicam mais. Quanto tempo a sua equipe gasta hoje com isso?"]];
 let st=0;
 function step(i){st=Math.max(0,Math.min(T.length-1,i));document.querySelectorAll(".hl").forEach(x=>x.classList.remove("hl"));
- const [v,s,t]=T[st];go(v);setTimeout(()=>{const el=$(s);el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"center"})},60);
+ const [v,s,t]=T[st];go(v);if(s==="#rxpanel"&&rx.st==="idle")setTimeout(scan,300);setTimeout(()=>{const el=$(s);el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"center"})},60);
  $("#tn").textContent=`Passo ${st+1} de ${T.length}`;$("#tt").textContent=t;$("#tnx").textContent=st===T.length-1?"Concluir":"Próximo";$("#tour").classList.add("on")}
 const end=()=>{$("#tour").classList.remove("on");document.querySelectorAll(".hl").forEach(x=>x.classList.remove("hl"))};
 $("#tourBtn").onclick=()=>step(0);$("#tnx").onclick=()=>st===T.length-1?end():step(st+1);$("#tp").onclick=()=>step(st-1);$("#tx").onclick=end;

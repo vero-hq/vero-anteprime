@@ -8,42 +8,141 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f3f4;--card:#fff;--ink:#1d1a1c;--mute:#6d6468;--line:#ece5e7;--bur:#7a1f2b;--bur2:#5e1621;--soft:#f6ecee;--ok:#0f7a64;--okb:#e3f4ef;--wait:#9a5800;--waitb:#fdf0dc;--gold:#e9c46a}
+:root{--bg:#f6f3f4;--card:#fff;--ink:#1d1a1c;--mute:#6d6468;--line:#ece5e7;--bur:#7a1f2b;--bur2:#5e1621;--soft:#f6ecee;--ok:#0f7a64;--okb:#e3f4ef;--wait:#9a5800;--waitb:#fdf0dc;--inf:#2457a6;--infb:#e8effb;--gold:#e9c46a;--wa:#25d366;--wad:#075e54}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#ece6e8;color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:600}
-button:focus-visible,label:focus-within{outline:3px solid #2457a6;outline-offset:2px}
-.stage{min-height:100vh;display:flex;justify-content:center;align-items:center;gap:48px;padding:32px 20px}
-.phone{width:390px;height:820px;border:12px solid #1b1517;border-radius:52px;background:var(--bg);overflow:hidden;position:relative;box-shadow:0 30px 70px -25px rgba(60,10,20,.5);flex:none;display:flex;flex-direction:column}
-.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:26px;background:#1b1517;border-radius:0 0 16px 16px;z-index:5}
-.scr{flex:1;overflow-y:auto;padding:40px 18px 20px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 6px 14px}
-.tabs button{background:none;min-height:52px;padding:4px 0;font-size:11px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
-.tabs button svg{width:22px;height:22px}
-.tabs button.on{color:var(--bur)}
-.tabs .badge{position:absolute;top:2px;right:calc(50% - 20px);background:var(--bur);color:#fff;font-size:10px;border-radius:9px;min-width:17px;height:17px;display:grid;place-items:center}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:600}
+button:focus-visible,label:focus-within,input:focus-visible{outline:3px solid var(--inf);outline-offset:2px}
+.hidden{display:none!important}
+/* modes */
+body.phone{background:#ece6e8}
+.stage{display:block}
+body.phone .stage{min-height:100vh;display:flex;justify-content:center;align-items:center;gap:48px;padding:28px 20px}
+.app{position:relative;display:flex;flex-direction:column;background:var(--bg)}
+body.desk .app{min-height:100vh}
+body.phone .app{width:390px;height:820px;border:12px solid #1b1517;border-radius:52px;overflow:hidden;box-shadow:0 30px 70px -25px rgba(60,10,20,.5);flex:none}
+body.mob .app{height:100vh;height:100dvh}
+.notch{display:none}body.phone .notch{display:block;position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:26px;background:#1b1517;border-radius:0 0 16px 16px;z-index:8}
+/* header */
+.head{display:flex;align-items:center;gap:12px}
+body.desk .head{background:var(--card);border-bottom:1px solid var(--line);padding:12px max(3vw,18px);position:sticky;top:0;z-index:5}
+body.phone .head,body.mob .head{padding:38px 18px 0}body.mob .head{padding-top:16px}
+.org{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px}
+.org i{width:30px;height:30px;border-radius:9px;background:var(--bur);color:#fff;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800}
+body.phone .org,body.mob .org{font-size:12px;color:var(--mute)}body.phone .org i,body.mob .org i{width:24px;height:24px;font-size:10px;border-radius:7px}
+.topnav{display:none;gap:4px;margin-left:18px}
+body.desk .topnav{display:flex}
+.topnav button{background:none;color:var(--mute);min-height:40px;padding:0 14px;font-weight:600;position:relative}
+.topnav button.on{background:var(--soft);color:var(--bur)}
+.head .sp{flex:1}
+.who{display:none;align-items:center;gap:8px;font-size:13px;color:var(--mute)}body.desk .who{display:flex}
+.who b{width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--bur2);display:grid;place-items:center;font-size:12px}
+.mode{display:flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px}
+.mode button{min-height:34px;padding:0 12px;font-size:13px;background:none;color:var(--mute)}
+.mode button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+body.phone .head .mode,body.mob .mode{display:none}
+/* content */
+.scr{flex:1;overflow-y:auto}
+body.desk .scr{overflow:visible;padding:28px max(3vw,18px) 120px;max-width:1240px;width:100%;margin:0 auto}
+body.phone .scr,body.mob .scr{padding:4px 18px 20px}
 .view{display:none}.view.on{display:block;animation:in .25s}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.org{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);font-weight:600}
-.org i{width:24px;height:24px;border-radius:7px;background:var(--bur);color:#fff;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800}
-h1{font-size:24px;margin:14px 0 4px;line-height:1.2}
-h2{font-size:16px;margin:22px 0 10px}
+h1{font-size:24px;margin:12px 0 4px;line-height:1.2}body.desk h1{font-size:30px;margin-top:0}
+h2{font-size:16px;margin:0 0 10px}
 .sub{color:var(--mute);margin:0;font-size:14px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-top:12px}
+body.desk .card{border:1px solid var(--line);padding:18px 20px;margin-top:16px}
+.grid{display:block}
+body.desk .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px;align-items:start}
+body.desk .grid>div>.card:first-child,body.desk .grid>div>.hero:first-child{margin-top:16px}
 .hero{background:linear-gradient(150deg,var(--bur),var(--bur2));color:#fff;border-radius:22px;padding:18px;margin-top:16px;display:flex;gap:16px;align-items:center}
-.hero svg{width:92px;height:92px;flex:none}
-.hero small{opacity:.75;display:block}.hero b{font-size:18px;display:block;line-height:1.25;margin:2px 0}
-.card{background:var(--card);border-radius:18px;padding:14px 16px;margin-top:12px}
+.hero svg{width:92px;height:92px;flex:none}body.desk .hero svg{width:110px;height:110px}
+.hero small{opacity:.75;display:block}.hero b{font-size:18px;display:block;line-height:1.25;margin:2px 0}body.desk .hero b{font-size:22px}
 .next{display:flex;gap:12px;align-items:flex-start}
 .next .ic{width:38px;height:38px;border-radius:12px;background:var(--soft);color:var(--bur);display:grid;place-items:center;flex:none;font-size:18px}
 .next p{margin:2px 0 0;color:var(--mute);font-size:13px}
-.todo{background:var(--waitb)}
-.todo .cta{background:var(--bur);color:#fff;width:100%;margin-top:10px}
+.todo{background:var(--waitb)!important;border-color:transparent!important}.todo.done{background:var(--okb)!important}
+.cta{background:var(--bur);color:#fff;width:100%;margin-top:10px}
 .doc{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.doc:first-of-type{border:0}
 .doc .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:15px}
 .doc span{flex:1;font-size:14px}.doc small{display:block;color:var(--mute);font-size:12px}
-.ok .ic{background:var(--okb);color:var(--ok)}.w .ic{background:var(--waitb);color:var(--wait)}.i .ic{background:#e8effb;color:#2457a6}
+.ok .ic{background:var(--okb);color:var(--ok)}.w .ic{background:var(--waitb);color:var(--wait)}.i .ic{background:var(--infb);color:var(--inf)}
 .upl{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;background:var(--bur);color:#fff;font-size:12px;font-weight:700;position:relative;overflow:hidden;cursor:pointer;white-space:nowrap}
 .upl input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.msg{background:var(--card);border-radius:4px 18px 18px 18px;padding:12px 14px;margin-top:10px;font-size:14px;max-width:92%}
+body.desk .msg{border:1px solid var(--line);max-width:100%}
+.msg time{display:block;font-size:11px;color:var(--mute);margin-top:4px}
+.msg.new{border:2px solid var(--bur)!important}
+.small{font-size:12px;color:var(--mute);margin-top:12px}
+</style>
+</head>
+<body class="desk">
+<div class="stage">
+<div class="app" id="app">
+  <div class="notch"></div>
+  <header class="head">
+    <div class="org"><i id="av">SA</i><span id="org">Sua Assessoria</span></div>
+    <nav class="topnav" id="topnav">
+      <button class="on" data-t="inicio">Início</button><button data-t="arvore">Minha árvore</button><button data-t="docs">Documentos</button><button data-t="etapas">Etapas</button><button data-t="msgs">Mensagens</button>
+    </nav>
+    <span class="sp"></span>
+    <div class="who"><b>MR</b>Mariana Rossetto</div>
+    <div class="mode" role="group" aria-label="Ver como"><button class="on" data-m="desk">💻 Computador</button><button data-m="phone">📱 Celular</button></div>
+  </header>
+  <div class="push" id="push" role="status"></div>
+  <div class="scr" id="scr">
+
+<style>
+/* tree */
+.tree svg{width:100%;height:auto;display:block;max-width:430px;margin:6px auto 0}
+body.desk #tree2 svg{max-width:520px}
+.badge[hidden]{display:none!important}
+.tree .nd{cursor:pointer}
+.tree .nd rect{transition:fill .5s,stroke .5s}
+.tree .nd:hover rect,.tree .nd:focus rect{stroke-width:2.5}
+.tree .nd:focus{outline:none}
+.tree .pulse{animation:pl 1.6s infinite}
+@keyframes pl{0%,100%{opacity:.35}50%{opacity:1}}
+.lit{animation:lit 1.1s}
+@keyframes lit{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+.thead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.thead .sp{flex:1}
+.pill{font-size:12px;font-weight:700;background:var(--soft);color:var(--bur);border-radius:20px;padding:4px 10px}
+.share{background:var(--bur);color:#fff;min-height:38px;font-size:13px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ninfo{margin-top:10px;background:var(--bg);border-radius:14px;padding:12px 14px;font-size:13px}
+.ninfo b{font-size:14px}.ninfo ul{margin:6px 0 0;padding-left:18px}.ninfo li{margin:3px 0}
+</style>
+  <section class="view on" id="v-inicio">
+    <h1>Olá, Mariana 👋</h1>
+    <p class="sub">Processo da Família Rossetto · 3 requerentes · via judicial</p>
+    <div class="grid">
+      <div>
+        <div class="hero" id="hero"><svg viewBox="0 0 92 92" id="ring"></svg><div><small>Etapa atual</small><b id="hph"></b><small>Tribunal de Veneza</small></div></div>
+        <div class="card tree" id="treecard1"><div class="thead"><h2 style="margin:0">Sua linha até a Itália</h2><span class="sp"></span><span class="pill" id="tc1"></span></div><div id="tree1"></div><div class="ninfo hidden" id="ni1"></div></div>
+      </div>
+      <div>
+        <div class="card next"><div class="ic">→</div><div><b>Próximo passo</b><p id="nxt"></p></div></div>
+        <div class="card todo" id="todo"></div>
+        <div class="card"><h2>Última mensagem</h2><div id="last"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-arvore">
+    <h1>Minha árvore</h1><p class="sub">De Giuseppe, que saiu de Feltre, até você. Cada pessoa acende quando a certidão dela chega.</p>
+    <div class="card tree"><div class="thead"><span class="pill" id="tc2"></span><span class="sp"></span><button class="share" id="shareBtn">Compartilhar minha árvore</button></div>
+      <div class="legend"><span><i style="background:#0f7a64"></i>Certidões completas</span><span><i style="background:#2457a6"></i>Em busca pela assessoria</span><span><i style="background:#c27a10"></i>Falta você enviar</span></div>
+      <div id="tree2"></div><div class="ninfo hidden" id="ni2"></div></div>
+  </section>
+
+  <section class="view" id="v-docs">
+    <h1>Documentos</h1><p class="sub">Tudo o que o seu processo precisa, em um só lugar.</p>
+    <div class="card" id="dlist"></div>
+  </section>
+
+<style>
 .tl{list-style:none;margin:8px 0 0;padding:0}
 .tl li{position:relative;padding:0 0 18px 40px}
 .tl li::before{content:attr(data-n);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mute)}
@@ -54,47 +153,7 @@ h2{font-size:16px;margin:22px 0 10px}
 .tl b{display:block;font-size:14px}.tl p{margin:2px 0 0;font-size:13px;color:var(--mute)}
 .tl li.c b{color:var(--bur)}
 .tl .now{display:inline-block;background:var(--soft);color:var(--bur);font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-top:4px}
-.msg{background:var(--card);border-radius:4px 18px 18px 18px;padding:12px 14px;margin-top:10px;font-size:14px;max-width:92%}
-.msg time{display:block;font-size:11px;color:var(--mute);margin-top:4px}
-.msg.new{border:2px solid var(--bur)}
-.talk{background:var(--card);color:var(--bur);width:100%;margin-top:16px;border:1.5px solid var(--bur)}
-.push{position:absolute;left:10px;right:10px;top:32px;background:rgba(255,255,255,.97);border-radius:18px;padding:12px 14px;box-shadow:0 12px 34px rgba(0,0,0,.22);font-size:13px;z-index:6;transform:translateY(-180%);opacity:0;transition:transform .45s,opacity .3s}
-.push.show{transform:none;opacity:1}
-.push b{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ok)}
-.push b i{width:18px;height:18px;border-radius:5px;background:#25d366;display:inline-block}
-.panel{max-width:340px}
-.panel h3{font-size:22px;margin:0 0 6px;line-height:1.2}
-.panel p{color:var(--mute);margin:0 0 18px}
-.panel button{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);margin-bottom:10px;border:1px solid #e1d8db}
-.panel button span{display:block;font-size:12px;color:var(--mute);font-weight:500}
-.panel small{display:block;color:var(--mute);font-size:12px;margin-top:14px}
-@media(max-width:820px){.panel{display:none}.stage{padding:0}.phone{width:100%;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}.notch{display:none}.scr{padding-top:20px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
-<div class="stage">
-<div class="phone">
-  <div class="notch"></div>
-  <div class="push" id="push" role="status"></div>
-  <div class="scr" id="scr">
-
-  <section class="view on" id="v-inicio">
-    <div class="org"><i id="av">SA</i><span id="org">Sua Assessoria</span></div>
-    <h1>Olá, Mariana 👋</h1>
-    <p class="sub">Processo da Família Rossetto · 3 requerentes</p>
-    <div class="hero"><svg viewBox="0 0 92 92" id="ring"></svg><div><small>Etapa atual</small><b id="hph"></b><small>Via judicial · Tribunal de Veneza</small></div></div>
-    <div class="card next"><div class="ic">→</div><div><b>Próximo passo</b><p id="nxt"></p></div></div>
-    <div class="card todo" id="todo"></div>
-    <h2>Última mensagem</h2>
-    <div id="last"></div>
-  </section>
-
-  <section class="view" id="v-docs">
-    <h1>Documentos</h1><p class="sub">Tudo o que o seu processo precisa, em um só lugar.</p>
-    <div class="card" id="dlist"></div>
-  </section>
-
   <section class="view" id="v-etapas">
     <h1>Etapas</h1><p class="sub">O caminho completo até o seu passaporte italiano.</p>
     <div class="card"><ul class="tl" id="tl"></ul></div>
@@ -103,63 +162,214 @@ h2{font-size:16px;margin:22px 0 10px}
   <section class="view" id="v-msgs">
     <h1>Mensagens</h1><p class="sub">Atualizações da assessoria sobre o seu processo.</p>
     <div id="mlist"></div>
-    <button class="talk">Falar com a assessoria</button>
   </section>
 
   </div>
+
+<style>
+.tabs{display:none;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 4px 14px}
+body.phone .tabs,body.mob .tabs{display:grid}
+.tabs button{background:none;min-height:52px;padding:4px 0;font-size:10.5px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.tabs button svg{width:22px;height:22px}.tabs button.on{color:var(--bur)}
+.badge{position:absolute;top:2px;right:calc(50% - 20px);background:var(--bur);color:#fff;font-size:10px;border-radius:9px;min-width:17px;height:17px;display:grid;place-items:center}
+.topnav .badge{top:2px;right:2px}
+/* push */
+.push{position:absolute;left:10px;right:10px;top:32px;background:rgba(255,255,255,.98);border-radius:18px;padding:12px 14px;box-shadow:0 12px 34px rgba(0,0,0,.22);font-size:13px;z-index:9;transform:translateY(-180%);opacity:0;transition:transform .45s,opacity .3s;cursor:pointer}
+body.desk .push{position:fixed;left:auto;right:20px;top:76px;width:360px}
+.push.show{transform:none;opacity:1}
+.push b{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ok)}
+.push b i{width:18px;height:18px;border-radius:5px;background:var(--wa);display:inline-block}
+.push small{display:block;color:var(--mute);font-size:11px;margin-top:4px}
+</style>
   <nav class="tabs" id="tabs">
     <button class="on" data-t="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
-    <button data-t="docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Documentos<span class="badge" id="bd"></span></button>
+    <button data-t="arvore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/></svg>Árvore</button>
+    <button data-t="docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Documentos<span class="badge bd"></span></button>
     <button data-t="etapas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></svg>Etapas</button>
-    <button data-t="msgs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Mensagens<span class="badge" id="bm" hidden></span></button>
+    <button data-t="msgs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Mensagens<span class="badge bm"></span></button>
   </nav>
+
+<style>
+/* WhatsApp assistant */
+.wa{display:none;flex-direction:column;background:#efeae2;z-index:12;overflow:hidden}
+.wa.open{display:flex}
+body.desk .wa{position:fixed;right:20px;bottom:20px;width:380px;height:min(620px,calc(100vh - 100px));border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+body.phone .wa,body.mob .wa{position:absolute;inset:0}
+.wah{background:var(--wad);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 12px}
+body.phone .wah{padding-top:36px}
+.wah i{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--wad);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;flex:none}
+.wah div{flex:1}.wah b{display:block;font-size:15px}.wah small{opacity:.8;font-size:12px}
+.wah button{background:none;color:#fff;min-height:36px;padding:0 10px;font-size:18px}
+.wab{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.bb{max-width:85%;padding:8px 11px;border-radius:10px;font-size:14px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-line}
+.bb.me{align-self:flex-end;background:#d9fdd3;border-top-right-radius:2px}
+.bb.bot{align-self:flex-start;background:#fff;border-top-left-radius:2px}
+.bb small{display:block;text-align:right;font-size:10px;color:#667781;margin-top:2px}
+.bb.ai::before{content:"✦ Assistente com IA";display:block;font-size:10px;font-weight:700;color:var(--ok);margin-bottom:2px}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 14px}
+.typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#999;margin:0 2px;animation:tp 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{opacity:.3}50%{opacity:1}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 10px 2px}
+.chips button{flex:none;background:#fff;color:var(--wad);border:1px solid #cfe3dc;min-height:34px;padding:0 12px;font-size:13px;border-radius:18px}
+.wai{display:flex;gap:8px;padding:8px 10px 12px}
+.wai input{flex:1;border:0;border-radius:22px;padding:0 16px;min-height:44px;font-size:16px;background:#fff}
+.wai button{background:var(--wad);color:#fff;border-radius:50%;width:44px;padding:0}
+.wafab{position:fixed;right:22px;bottom:22px;background:var(--wa);color:#fff;border-radius:30px;min-height:54px;padding:0 20px 0 16px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px rgba(7,94,84,.35);z-index:11}
+body.phone .wafab{display:none}
+body.mob .wafab{min-height:48px;padding:0 14px;bottom:86px;right:14px;font-size:13px}
+</style>
+  <div class="wa" id="wa" role="dialog" aria-label="WhatsApp da assessoria">
+    <div class="wah"><i id="wav">SA</i><div><b id="wan">Sua Assessoria</b><small>online · assistente responde na hora</small></div><button id="waX" aria-label="Fechar">✕</button></div>
+    <div class="wab" id="wab"></div>
+    <div class="chips" id="chips"></div>
+    <form class="wai" id="waf"><input id="wain" placeholder="Mensagem" autocomplete="off" aria-label="Mensagem"><button aria-label="Enviar">➤</button></form>
+  </div>
 </div>
 
+<style>
+.panel{display:none;max-width:340px}body.phone .panel{display:block}
+.panel h3{font-size:22px;margin:0 0 6px;line-height:1.2}
+.panel p{color:var(--mute);margin:0 0 18px}
+.panel .act{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);margin-bottom:10px;border:1px solid #e1d8db}
+.panel .act span{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.panel .mode{display:inline-flex;margin-bottom:18px;background:#fff}
+.demo{position:fixed;left:18px;bottom:18px;background:#1b1517;color:#fff;border-radius:16px;padding:8px;display:flex;gap:6px;align-items:center;z-index:10;box-shadow:0 12px 30px rgba(0,0,0,.25);flex-wrap:wrap;max-width:calc(100% - 220px)}
+.demo small{opacity:.6;font-size:11px;padding:0 6px}
+.demo button{background:rgba(255,255,255,.12);color:#fff;min-height:36px;font-size:13px;padding:0 12px}
+body.phone .demo,body.mob .demo{display:none}
+/* share modal */
+.modal{position:fixed;inset:0;background:rgba(20,10,14,.55);display:none;place-items:center;z-index:20;padding:16px}
+.modal.open{display:grid}
+.sc{width:min(420px,100%);background:var(--card);border-radius:22px;overflow:hidden}
+.scard{background:linear-gradient(160deg,#7a1f2b,#3d0e15);color:#fff;padding:26px 22px;text-align:center}
+.scard .fl{display:flex;height:6px;width:90px;margin:0 auto 18px;border-radius:3px;overflow:hidden}.scard .fl i{flex:1}
+.scard h4{font-size:24px;line-height:1.2;margin:0 0 8px}
+.scard p{opacity:.85;margin:0;font-size:14px}
+.scard .gens{display:flex;justify-content:center;gap:6px;margin:18px 0 6px;flex-wrap:wrap}
+.scard .gens span{background:rgba(255,255,255,.14);border-radius:20px;padding:4px 10px;font-size:12px}
+.sca{display:flex;gap:8px;padding:14px}.sca button{flex:1}
+.sca .p{background:var(--bur);color:#fff}.sca .s{background:var(--bg);color:var(--ink)}
+@media(max-width:1000px){body.desk .grid{grid-template-columns:minmax(0,1fr)}.who{display:none!important}}
+@media(max-width:820px){body.desk .topnav{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 <aside class="panel">
+  <div class="mode" role="group" aria-label="Ver como"><button data-m="desk">💻 Computador</button><button class="on" data-m="phone">📱 Celular</button></div>
   <h3>Assim o seu cliente acompanha o processo</h3>
-  <p>Ele vê a etapa, o que falta enviar e as novidades, sem precisar perguntar no WhatsApp.</p>
-  <button id="s1">Simular: a equipe avançou a fase<span>O cliente recebe o aviso e o portal se atualiza</span></button>
-  <button id="s2">Simular: lembrete de documento<span>Cobrança automática e gentil</span></button>
-  <button id="s3">Recomeçar a demonstração<span>Volta ao início</span></button>
-  <small>Família, documentos e mensagens de demonstração.</small>
+  <p>Ele vê a etapa, a árvore da família e o que falta enviar, e tira dúvidas no WhatsApp com o assistente.</p>
+  <button class="act" data-a="adv">Simular: a equipe avançou a fase<span>O cliente recebe o aviso e a árvore acende</span></button>
+  <button class="act" data-a="wa">Abrir o WhatsApp do cliente<span>Pergunte “como está meu processo?”</span></button>
+  <button class="act" data-a="rem">Simular: lembrete de documento<span>Cobrança automática e gentil</span></button>
+  <button class="act" data-a="reset">Recomeçar a demonstração<span>Volta ao início</span></button>
+  <p class="small">Família, documentos e mensagens de demonstração.</p>
 </aside>
+</div>
+
+<div class="demo" id="demo"><small>Demonstração</small><button data-a="adv">Equipe avançou a fase</button><button data-a="rem">Lembrete</button><button data-a="reset">Recomeçar</button></div>
+<button class="wafab" id="wafab" data-a="wa"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.2z"/></svg>Tirar dúvida no WhatsApp</button>
+
+<div class="modal" id="modal" role="dialog" aria-label="Compartilhar">
+  <div class="sc"><div class="scard"><div class="fl"><i style="background:#009246"></i><i style="background:#fff"></i><i style="background:#ce2b37"></i></div>
+    <h4>A família Rossetto está voltando para a Itália</h4><p>De Giuseppe, que saiu de Feltre em 1878, até o Lucas: 5 gerações e uma cidadania a caminho.</p>
+    <div class="gens"><span>Giuseppe · 1878</span><span>Antônio</span><span>Carlos</span><span>Mariana</span><span>Lucas</span></div>
+    <p style="font-size:12px;opacity:.7;margin-top:12px" id="scorg">Com Sua Assessoria</p></div>
+    <div class="sca"><button class="s" id="mClose">Fechar</button><button class="p" id="mCopy">Copiar texto para postar</button></div></div>
 </div>
 
 <script>
 {
-const qs=new URLSearchParams(location.search),ORG=(qs.get("empresa")||"Sua Assessoria").slice(0,40);
-const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-$("#org").textContent=ORG;$("#av").textContent=ORG.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();document.title=ORG+" · Meu processo";
-const PH=[["Análise da árvore genealógica","Conferimos quem tem direito e qual a melhor via."],["Busca de documentos","Localizamos as certidões no Brasil e na Itália."],["Tradução e apostila","Traduções juramentadas e apostila de Haia de cada documento."],["Protocolo","Seu processo é protocolado no tribunal ou no Comune."],["Aguardando decisão","O juiz ou o Comune analisa o pedido."],["Cidadania reconhecida","Registro das suas certidões na Itália."],["Passaporte","Inscrição no AIRE e agendamento do passaporte."]];
+const qs=new URLSearchParams(location.search),ORG=(qs.get("empresa")||"Sua Assessoria").slice(0,40),INI=ORG.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("#org").textContent=ORG;$("#av").textContent=INI;$("#wav").textContent=INI;$("#wan").textContent=ORG;$("#scorg").textContent="Com "+ORG;document.title=ORG+" · Meu processo";
+const PH=[["Análise da árvore genealógica","Conferimos quem tem direito e qual a melhor via."],["Busca de documentos","Localizamos as certidões no Brasil e na Itália."],["Tradução e apostila","Traduções juramentadas e apostila de Haia de cada documento."],["Protocolo","Seu processo é protocolado no Tribunal de Veneza."],["Aguardando decisão","O juiz analisa o pedido."],["Cidadania reconhecida","Registro das suas certidões na Itália."],["Passaporte","Inscrição no AIRE e agendamento do passaporte."]];
 const NEXT=["Vamos definir a via do processo com você.","Aguardando a certidão do bisavô Giuseppe, pedida ao Comune di Feltre em 02/12. Prazo médio: 3 a 6 semanas.","Traduzir e apostilar as certidões. Prazo médio: 3 semanas.","Protocolar o processo no Tribunal de Veneza.","Aguardar a sentença. Avisaremos você na hora.","Registrar suas certidões no Comune.","Agendar seu passaporte no consulado."];
+const P=[["giu","Giuseppe Rossetto","Feltre (BL), 1878",40,20,1],["ang","Angela Zanette","1884",190,20,0],["ant","Antônio Rossetto","Caxias do Sul, 1912",40,120,1],["lou","Lourdes Bassani","1915",190,120,0],["car","Carlos Rossetto","Caxias do Sul, 1950",40,220,1],["hel","Helena Moraes","1953",190,220,0],["mar","Mariana Rossetto","Porto Alegre, 1984",40,320,2],["ped","Pedro Rossetto","Porto Alegre, 1987",190,320,2],["luc","Lucas Rossetto","São Paulo, 2012",40,420,2]];
 let S;
-function reset(){S={ph:1,docs:[{d:"Certidão de nascimento italiana · bisavô Giuseppe",s:"i",n:"A assessoria está buscando em Feltre"},{d:"Certidão de casamento · Giuseppe e Angela",s:"ok",n:"Recebido em 18/11"},{d:"Certidão de nascimento · Antônio (avô)",s:"ok",n:"Recebido em 18/11"},{d:"Certidão negativa de naturalização",s:"ok",n:"Recebido em 25/11"},{d:"Sua certidão de nascimento",s:"w",n:"Envie uma foto ou PDF"},{d:"Seu RG e CPF",s:"w",n:"Envie uma foto ou PDF"}],
- msgs:[{t:"Hoje 09:12",m:"Seu pedido da certidão do bisavô Giuseppe foi enviado ao Comune di Feltre. Prazo médio: 3 a 6 semanas."},{t:"18/11 · 16:40",m:"Recebemos 3 certidões. Obrigado, Mariana!"}],unread:0}}
-const pct=()=>Math.round((S.ph+S.docs.filter(x=>x.s==="ok").length/S.docs.length)/PH.length*100);
-const now=()=>{const d=new Date();return "Hoje "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
-const IC={ok:"✓",w:"!",i:"⋯"};
+function reset(){S={ph:1,unread:0,docs:[
+ ["giu","Certidão de nascimento italiana · bisavô Giuseppe","i","A assessoria está buscando em Feltre"],["giu","Certidão negativa de naturalização · Giuseppe","ok","Recebido em 25/11"],["giu","Certidão de casamento · Giuseppe e Angela","ok","Recebido em 18/11"],
+ ["ant","Certidão de nascimento · Antônio (avô)","ok","Recebido em 18/11"],["ant","Certidão de casamento · Antônio e Lourdes","ok","Recebido em 18/11"],
+ ["car","Certidão de nascimento · Carlos (pai)","ok","Recebido em 22/11"],["car","Certidão de casamento · Carlos e Helena","ok","Recebido em 22/11"],
+ ["mar","Sua certidão de nascimento","w","Envie uma foto ou PDF"],["mar","Seu RG e CPF","w","Envie uma foto ou PDF"],
+ ["ped","Certidão de nascimento · Pedro","ok","Recebido em 29/11"],["luc","Certidão de nascimento · Lucas","w","Envie uma foto ou PDF"]].map(([p,d,s,n])=>({p,d,s,n})),
+ msgs:[{t:"Hoje 09:12",m:"Seu pedido da certidão do bisavô Giuseppe foi enviado ao Comune di Feltre. Prazo médio: 3 a 6 semanas."},{t:"18/11 · 16:40",m:"Recebemos 3 certidões. Obrigado, Mariana!"}],
+ chat:[{me:0,m:`Olá, Mariana! Sou o assistente da ${ORG}. Posso te dizer na hora como está o seu processo, o que falta e os próximos passos. É só perguntar 🙂`,t:"09:00",ai:1}],lit:null}}
+const okN=()=>S.docs.filter(x=>x.s==="ok").length;
+const pct=()=>Math.round((S.ph+okN()/S.docs.length)/PH.length*100);
+const hm=()=>{const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const pState=id=>{const ds=S.docs.filter(x=>x.p===id);if(!ds.length)return "sp";if(ds.some(x=>x.s==="w"))return "w";if(ds.some(x=>x.s==="i"))return "i";return "ok"};
+const COL={ok:["#e3f4ef","#0f7a64"],i:["#e8effb","#2457a6"],w:["#fdf0dc","#c27a10"],sp:["#ffffff","#d9cfd2"]};
 
-function render(){const P=pct(),C=2*Math.PI*38,w=S.docs.filter(x=>x.s==="w");
- $("#ring").innerHTML=`<circle cx="46" cy="46" r="38" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="9"/><circle cx="46" cy="46" r="38" fill="none" stroke="#e9c46a" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C*P/100} ${C}" transform="rotate(-90 46 46)" style="transition:stroke-dasharray .7s"/><text x="46" y="52" text-anchor="middle" fill="#fff" font-size="20" font-weight="800">${P}%</text>`;
+function tree(n){const L=[["giu","ang"],["ant","lou"],["car","hel"]];let g="";
+ const line=(d)=>`<path d="${d}" fill="none" stroke="#cdbfc3" stroke-width="2"/>`;
+ [20,120,220].forEach(y=>{g+=line(`M170 ${y+23}H190`)+line(`M180 ${y+23}V${y+75}H105V${y+100}`)});
+ g+=line(`M180 295H255V320`)+line(`M105 366V420`);
+ g+=`<text x="180" y="12" text-anchor="middle" font-size="10" fill="#7a1f2b" font-weight="700">🇮🇹 ITÁLIA</text><text x="180" y="512" text-anchor="middle" font-size="10" fill="#7a1f2b" font-weight="700">REQUERENTES DA CIDADANIA</text>`;
+ P.forEach(([id,nm,sub,x,y,k])=>{const st=pState(id),[f,s]=COL[st],blood=k>0;
+  g+=`<g class="nd${S.lit===id?" lit":""}" data-p="${id}" data-n="${n}" tabindex="0" role="button" aria-label="${esc(nm)}" style="transform-origin:${x+65}px ${y+23}px">
+  <rect x="${x}" y="${y}" width="130" height="46" rx="12" fill="${f}" stroke="${s}" stroke-width="${blood?2:1.2}" ${st==="sp"?'stroke-dasharray="4 3"':""}/>
+  ${st==="i"?`<rect class="pulse" x="${x-3}" y="${y-3}" width="136" height="52" rx="14" fill="none" stroke="#2457a6" stroke-width="2"/>`:""}
+  <text x="${x+12}" y="${y+20}" font-size="11.5" font-weight="700" fill="#1d1a1c">${esc(nm.split(" ")[0])}${k===2?" ★":""}</text>
+  <text x="${x+12}" y="${y+35}" font-size="9.5" fill="#6d6468">${esc(sub)}</text>
+  ${st!=="sp"?`<circle cx="${x+116}" cy="${y+14}" r="7" fill="${s}"/><text x="${x+116}" y="${y+17.5}" text-anchor="middle" font-size="9" fill="#fff" font-weight="800">${st==="ok"?"✓":st==="i"?"…":"!"}</text>`:""}</g>`});
+ return `<svg viewBox="20 0 320 520" role="img" aria-label="Árvore genealógica da família">${g}</svg>`}
+
+function render(){const Pc=pct(),C=2*Math.PI*38,w=S.docs.filter(x=>x.s==="w");
+ $("#ring").innerHTML=`<circle cx="46" cy="46" r="38" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="9"/><circle cx="46" cy="46" r="38" fill="none" stroke="#e9c46a" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C*Pc/100} ${C}" transform="rotate(-90 46 46)" style="transition:stroke-dasharray .7s"/><text x="46" y="52" text-anchor="middle" fill="#fff" font-size="20" font-weight="800">${Pc}%</text>`;
  $("#hph").textContent=PH[S.ph][0];$("#nxt").textContent=NEXT[S.ph];
- $("#todo").innerHTML=w.length?`<b>Falta de você: ${w.length} documento${w.length>1?"s":""}</b><p class="sub" style="margin-top:2px">Envie pelo app, leva 1 minuto.</p><button class="cta" data-t="docs">Enviar documentos</button>`:`<b>Seus documentos estão completos ✅</b><p class="sub" style="margin-top:2px">Agora é com a nossa equipe.</p>`;
- $("#todo").style.background=w.length?"":"var(--okb)";
- const m=S.msgs[0];$("#last").innerHTML=`<div class="msg${S.unread?" new":""}">${esc(m.m)}<time>${esc(m.t)}</time></div>`;
- $("#dlist").innerHTML=S.docs.map((x,i)=>`<div class="doc ${x.s}"><div class="ic">${IC[x.s]}</div><span>${esc(x.d)}<small>${esc(x.n)}</small></span>${x.s==="w"?`<label class="upl">Enviar<input type="file" accept="image/*,.pdf" data-u="${i}" aria-label="Enviar ${esc(x.d)}"></label>`:""}</div>`).join("");
+ const t=$("#todo");t.classList.toggle("done",!w.length);
+ t.innerHTML=w.length?`<b>Falta de você: ${w.length} documento${w.length>1?"s":""}</b><p class="sub" style="margin-top:2px">Envie pelo app, leva 1 minuto.</p><button class="cta" data-t="docs">Enviar documentos</button>`:`<b>Seus documentos estão completos ✅</b><p class="sub" style="margin-top:2px">Agora é com a nossa equipe.</p>`;
+ const m=S.msgs[0];$("#last").innerHTML=`<div class="msg${S.unread?" new":""}" style="margin-top:0">${esc(m.m)}<time>${esc(m.t)}</time></div>`;
+ const tc=`${okN()} de ${S.docs.length} certidões`;$("#tc1").textContent=tc;$("#tc2").textContent=tc;
+ $("#tree1").innerHTML=tree(1);$("#tree2").innerHTML=tree(2);
+ $("#dlist").innerHTML=S.docs.map((x,i)=>`<div class="doc ${x.s}"><div class="ic">${x.s==="ok"?"✓":x.s==="w"?"!":"⋯"}</div><span>${esc(x.d)}<small>${esc(x.n)}</small></span>${x.s==="w"?`<label class="upl">Enviar<input type="file" accept="image/*,.pdf" data-u="${i}" aria-label="Enviar ${esc(x.d)}"></label>`:""}</div>`).join("");
  $("#tl").innerHTML=PH.map((p,i)=>`<li data-n="${i+1}" class="${i<S.ph?"d":i===S.ph?"c":""}"><b>${p[0]}</b><p>${p[1]}</p>${i===S.ph?`<span class="now">Você está aqui</span>`:""}</li>`).join("");
  $("#mlist").innerHTML=S.msgs.map((x,i)=>`<div class="msg${i<S.unread?" new":""}">${esc(x.m)}<time>${esc(x.t)}</time></div>`).join("");
- $("#bd").textContent=w.length;$("#bd").hidden=!w.length;$("#bm").textContent=S.unread;$("#bm").hidden=!S.unread}
+ $$(".bd").forEach(b=>{b.textContent=w.length;b.hidden=!w.length});$$(".bm").forEach(b=>{b.textContent=S.unread;b.hidden=!S.unread});
+ chat()}
 
-function tab(t){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));$("#scr").scrollTop=0;if(t==="msgs"&&S.unread){setTimeout(()=>{S.unread=0;render()},2500)}}
-function push(m){const e=$("#push");e.innerHTML=`<b><i></i>WhatsApp · ${esc(ORG)}</b>${esc(m)}`;e.classList.add("show");clearTimeout(push.t);push.t=setTimeout(()=>e.classList.remove("show"),4500)}
-function notify(m){S.msgs.unshift({t:now(),m});S.unread++;render();push(m)}
+function nodeInfo(id,n){const p=P.find(x=>x[0]===id),ds=S.docs.filter(x=>x.p===id),el=$("#ni"+n);
+ el.classList.remove("hidden");el.innerHTML=`<b>${esc(p[1])}</b> · ${esc(p[2])}${p[5]===2?" · requerente":p[5]===0?" · cônjuge":""}`+(ds.length?`<ul>${ds.map(d=>`<li>${esc(d.d.split(" · ")[0])}: <b style="font-size:13px;color:${COL[d.s][1]}">${d.s==="ok"?"recebida":d.s==="i"?"em busca":"falta enviar"}</b></li>`).join("")}</ul>`:`<div class="sub" style="font-size:13px">Não precisamos de documentos dela para o seu processo.</div>`)}
 
-document.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)tab(b.dataset.t)});
-document.addEventListener("change",e=>{const i=e.target.dataset.u;if(i===undefined)return;const d=S.docs[+i];d.s="ok";d.n="Enviado agora pelo app";render();setTimeout(()=>notify(`Recebemos “${d.d}”. Obrigado, Mariana!`),900)});
-$("#s1").onclick=()=>{if(S.ph>=6)return;S.ph++;S.docs.forEach(x=>{if(x.s==="i"){x.s="ok";x.n="Recebido agora"}});notify(`Boa notícia, Mariana! Seu processo avançou para “${PH[S.ph][0]}”.`)};
-$("#s2").onclick=()=>{const w=S.docs.find(x=>x.s==="w");notify(w?`Oi Mariana! Para seguir, ainda falta: ${w.d}. Você pode enviar a foto direto pelo app.`:"Oi Mariana! Seus documentos estão completos. Seguimos com o processo.")};
-$("#s3").onclick=()=>{reset();render();tab("inicio")};
-reset();render();
+/* chat */
+function chat(){$("#wab").innerHTML=S.chat.map(c=>`<div class="bb ${c.me?"me":"bot"}${c.ai?" ai":""}">${esc(c.m)}<small>${c.t}</small></div>`).join("")+(chat.typing?`<div class="typing"><span></span><span></span><span></span></div>`:"");
+ $("#wab").scrollTop=1e6;
+ $("#chips").innerHTML=["Como está meu processo?","O que falta eu enviar?","Quando sai a sentença?","Quanto falta para o passaporte?"].map(q=>`<button type="button" data-q="${q}">${q}</button>`).join("")}
+function answer(q){const s=q.toLowerCase(),w=S.docs.filter(x=>x.s==="w"),i=S.docs.filter(x=>x.s==="i");
+ if(/falt|enviar|envio|document|pendent/.test(s))return w.length?`Falta você enviar ${w.length} documento${w.length>1?"s":""}:\n${w.map(x=>"• "+x.d).join("\n")}\n\nVocê pode mandar a foto direto pelo portal, na aba Documentos.`:"Você já enviou tudo o que precisávamos ✅ Agora é com a nossa equipe.";
+ if(/senten|juiz|prazo|quando|demora|tempo|decis/.test(s))return S.ph<3?`Seu processo ainda está em “${PH[S.ph][0]}”. Depois do protocolo no Tribunal de Veneza, a estimativa da equipe é de 12 a 18 meses até a sentença. Assim que protocolarmos, eu te aviso aqui.`:S.ph<5?`Seu processo já está no Tribunal de Veneza. Pela estimativa da equipe, a sentença deve sair em 12 a 18 meses contados do protocolo. Você recebe o aviso aqui no mesmo dia.`:"Sua cidadania já foi reconhecida 🎉 Agora seguimos com o registro e o passaporte.";
+ if(/passaport/.test(s))return `Faltam ${6-S.ph} etapa${6-S.ph===1?"":"s"} até o passaporte: ${PH.slice(S.ph+1).map(p=>p[0]).join(" → ")||"já estamos na última!"}.`;
+ if(/status|processo|como est|andamento|fase|etapa|novidade/.test(s))return `Seu processo está em “${PH[S.ph][0]}” (${pct()}% concluído).\n\n${NEXT[S.ph]}${i.length?"":""}${w.length?`\n\nDa sua parte, falta: ${w.map(x=>x.d.replace("Sua ","sua ").replace("Seu ","seu ")).join(", ")}.`:""}`;
+ if(/^(oi|olá|ola|bom dia|boa tarde|boa noite|e ai)/.test(s))return "Oi, Mariana! Como posso ajudar? Você pode perguntar como está o processo, o que falta enviar ou quando sai a sentença.";
+ return `Essa eu prefiro passar para a equipe da ${ORG}, para te responder com cuidado. Já encaminhei e eles te respondem aqui em até 1 dia útil.`}
+function ask(q){q=q.trim();if(!q||chat.typing)return;S.chat.push({me:1,m:q,t:hm()});chat.typing=1;chat();
+ setTimeout(()=>{chat.typing=0;S.chat.push({me:0,m:answer(q),t:hm(),ai:1});chat()},1100)}
+function openWa(o){$("#wa").classList.toggle("open",o);$("#wafab").classList.toggle("hidden",o);if(o)chat()}
+
+/* nav + modes */
+function tab(t){$$(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));$$("[data-t]").forEach(b=>{if(b.closest("nav"))b.classList.toggle("on",b.dataset.t===t)});
+ $("#scr").scrollTop=0;if(document.body.classList.contains("desk"))scrollTo(0,0);if(t==="msgs"&&S.unread)setTimeout(()=>{S.unread=0;render()},2500)}
+function mode(m){if(innerWidth<820)m="mob";document.body.className=m;$$("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m))}
+function push(m){const e=$("#push");e.innerHTML=`<b><i></i>WhatsApp · ${esc(ORG)}</b>${esc(m)}<small>Toque para responder</small>`;e.classList.add("show");clearTimeout(push.t);push.t=setTimeout(()=>e.classList.remove("show"),5000)}
+function notify(m){S.msgs.unshift({t:"Hoje "+hm(),m});S.chat.push({me:0,m,t:hm()});S.unread++;render();push(m)}
+function act(a){if(a==="adv"){if(S.ph>=6)return;S.ph++;const f=S.docs.find(x=>x.s==="i");if(f){f.s="ok";f.n="Recebido agora";S.lit=f.p}
+  notify(`Boa notícia, Mariana! ${f?"A certidão do bisavô Giuseppe chegou de Feltre. ":""}Seu processo avançou para “${PH[S.ph][0]}”.`);setTimeout(()=>{S.lit=null},1200)}
+ if(a==="rem"){const w=S.docs.find(x=>x.s==="w");notify(w?`Oi Mariana! Para seguir, ainda falta: ${w.d.replace("Sua ","sua ").replace("Seu ","seu ")}. Você pode enviar a foto direto pelo portal.`:"Oi Mariana! Seus documentos estão completos. Seguimos com o processo.")}
+ if(a==="wa")openWa(true);
+ if(a==="reset"){reset();openWa(false);render();tab("inicio")}}
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-t],[data-m],[data-a],[data-p],[data-q],#push,#waX,#shareBtn,#mClose,#mCopy");if(!b)return;
+ if(b.dataset.t)tab(b.dataset.t);else if(b.dataset.m)mode(b.dataset.m);else if(b.dataset.a)act(b.dataset.a);
+ else if(b.dataset.p)nodeInfo(b.dataset.p,b.dataset.n);else if(b.dataset.q)ask(b.dataset.q);
+ else if(b.id==="push"){b.classList.remove("show");openWa(true)}else if(b.id==="waX")openWa(false);
+ else if(b.id==="shareBtn")$("#modal").classList.add("open");else if(b.id==="mClose")$("#modal").classList.remove("open");
+ else if(b.id==="mCopy"){const txt=`A família Rossetto está voltando para a Itália 🇮🇹 De Giuseppe, que saiu de Feltre em 1878, até o Lucas: 5 gerações e uma cidadania a caminho. Com ${ORG}.`;
+  navigator.clipboard?.writeText(txt).then(()=>b.textContent="Copiado ✓",()=>b.textContent="Selecione e copie o texto acima").catch?.(()=>{})}});
+document.addEventListener("keydown",e=>{const n=e.target.closest?.("[data-p]");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();nodeInfo(n.dataset.p,n.dataset.n)}if(e.key==="Escape"){$("#modal").classList.remove("open")}});
+document.addEventListener("change",e=>{const i=e.target.dataset.u;if(i===undefined)return;const d=S.docs[+i];d.s="ok";d.n="Enviado agora pelo app";S.lit=d.p;render();setTimeout(()=>{S.lit=null;notify(`Recebemos “${d.d.replace("Sua ","sua ").replace("Seu ","seu ")}”. Obrigado, Mariana!`)},900)});
+$("#waf").addEventListener("submit",e=>{e.preventDefault();ask($("#wain").value);$("#wain").value=""});
+addEventListener("resize",()=>{if(innerWidth<820&&!document.body.classList.contains("mob"))mode("mob");else if(innerWidth>=820&&document.body.classList.contains("mob"))mode("desk")});
+reset();mode(qs.get("modo")==="celular"?"phone":"desk");render();
 }
 </script>
 </body>
