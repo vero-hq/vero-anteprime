@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gestão de Cidadania · Escritório</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3f4;--card:#fff;--ink:#1d1a1c;--mute:#6d6468;--line:#e9e2e4;--bur:#7a1f2b;--bur2:#5e1621;--soft:#f6ecee;--ok:#0f7a64;--okb:#e3f4ef;--wait:#9a5800;--waitb:#fdf0dc;--inf:#2457a6;--infb:#e8effb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:10px;min-height:40px;padding:0 16px;font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--inf);outline-offset:2px}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+/* sidebar */
+.side{background:var(--bur2);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;margin:0 6px 22px}
+.brand .av{width:38px;height:38px;border-radius:10px;background:#fff;color:var(--bur2);display:grid;place-items:center;font-weight:800}
+.brand b{display:block;font-size:15px;line-height:1.2}.brand small{opacity:.7;font-size:12px}
+.nav a{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;opacity:.82;font-weight:500}
+.nav a:hover{background:rgba(255,255,255,.08);opacity:1}.nav a.on{background:#fff;color:var(--bur2);opacity:1;font-weight:700}
+.nav svg{width:18px;height:18px;flex:none}
+.side .sp{flex:1}
+.pres{background:rgba(255,255,255,.12);color:#fff;width:100%}
+.pw{font-size:11px;opacity:.55;margin:10px 6px 0}
+/* main */
+main{padding:28px clamp(16px,3vw,40px) 120px;max-width:1240px;width:100%}
+.hd{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.hd h1{margin:0;font-size:26px;line-height:1.15}.hd p{margin:4px 0 0;color:var(--mute)}
+.hd .sp{flex:1}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.kpi b{display:block;font-size:30px;font-weight:800;line-height:1.1;margin-top:4px}.kpi span{color:var(--mute);font-size:13px}.kpi em{display:block;font-style:normal;font-size:12px;color:var(--ok);font-weight:600;margin-top:4px}
+.g2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+h2{font-size:16px;margin:0 0 12px}
+.att li{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.att li:first-child{border:0}
+.att ul{list-style:none;margin:0;padding:0}.att .dot{width:9px;height:9px;border-radius:50%;flex:none}.att span{flex:1;font-size:14px}.att small{color:var(--mute);display:block;font-size:12px}
+.lnk{background:var(--soft);color:var(--bur);min-height:34px;padding:0 12px;font-size:13px}
+.hb{display:grid;grid-template-columns:150px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:13px;margin:9px 0}
+.hb .t{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.hb .t i{display:block;height:100%;background:var(--bur);border-radius:6px}
+.hb b{text-align:right}
+/* table */
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{background:var(--card);border:1px solid var(--line);min-height:36px;font-weight:500;color:var(--ink)}.chip.on{background:var(--bur);border-color:var(--bur);color:#fff}
+.search{flex:1 1 220px;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font-size:15px;background:var(--card)}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:var(--mute);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:13px 12px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+tbody tr{cursor:pointer}tbody tr:hover{background:#fbf8f9}
+td strong{display:block}td small{color:var(--mute);font-size:12px}
+.pg{display:flex;align-items:center;gap:8px}.pg .t{flex:1;height:6px;background:var(--soft);border-radius:4px;min-width:60px;overflow:hidden}.pg i{display:block;height:100%;background:var(--bur)}.pg b{font-size:12px;width:32px;text-align:right}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:7px;padding:2px 9px;white-space:nowrap}
+.t-ok{background:var(--okb);color:var(--ok)}.t-w{background:var(--waitb);color:var(--wait)}.t-i{background:var(--infb);color:var(--inf)}.t-b{background:var(--soft);color:var(--bur)}
+/* ficha */
+.back{background:none;color:var(--mute);padding:0;min-height:30px;font-weight:500;margin-bottom:6px}
+.stepper{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:6px 0 18px}
+.stepper div{font-size:12px;color:var(--mute);text-align:center}
+.stepper div::before{content:"";display:block;height:6px;border-radius:4px;background:var(--line);margin-bottom:8px}
+.stepper .d::before{background:var(--ok)}.stepper .c{color:var(--bur);font-weight:700}.stepper .c::before{background:var(--bur)}
+.docs{list-style:none;margin:0;padding:0}
+.docs li{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:14px}.docs li:first-child{border:0}
+.docs li span{flex:1}
+.mini{min-height:32px;padding:0 12px;font-size:12px;background:var(--soft);color:var(--bur)}
+.adv{background:var(--bur);color:#fff;width:100%;min-height:46px;font-size:15px}
+.adv:disabled{opacity:.45;cursor:default}
+.wa{background:#eef8f2;border:1px solid #cfe9db;border-radius:14px;padding:12px 14px;font-size:13px;margin:12px 0}
+.wa b{display:block;color:var(--ok);font-size:12px;margin-bottom:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 14px 22px;font-size:13px}
+.tl li::before{content:"";position:absolute;left:3px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--bur)}
+.tl li::after{content:"";position:absolute;left:7px;top:18px;bottom:0;width:1px;background:var(--line)}
+.tl time{display:block;color:var(--mute);font-size:12px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.meta div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--mute)}.meta b{display:block;color:var(--ink);font-size:15px}
+/* automações */
+.rule{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}.rule:first-of-type{border:0}
+.rule div{flex:1}.rule b{display:block}.rule p{margin:4px 0 0;color:var(--mute);font-size:13px}
+.rule q{display:block;margin-top:8px;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:13px;quotes:none;color:var(--ink)}
+.sw{width:46px;height:26px;min-height:26px;border-radius:20px;background:var(--line);position:relative;padding:0;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on{background:var(--ok)}.sw.on::after{left:23px}
+/* toast + tour */
+.toast{position:fixed;right:20px;top:20px;background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(40,10,20,.18);padding:12px 16px;max-width:360px;font-size:13px;transform:translateY(-160%);opacity:0;transition:transform .4s,opacity .3s;z-index:20}
+.toast.show{transform:none;opacity:1}.toast b{display:block;color:var(--ok);font-size:12px}
+.tour{position:fixed;left:50%;bottom:18px;transform:translate(-50%,170%);width:min(720px,calc(100% - 24px));background:#1b1517;color:#fff;border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:transform .4s;z-index:30}
+.tour.on{transform:translate(-50%,0)}.tour .tx{flex:1 1 300px}.tour small{opacity:.65}.tour p{margin:2px 0 0}
+.tour button{background:rgba(255,255,255,.14);color:#fff}.tour .nx{background:#fff;color:#1b1517}
+.hl{outline:3px solid var(--bur);outline-offset:5px;border-radius:16px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}.brand{margin:0 auto 0 0}.nav{display:flex;gap:4px;width:100%;overflow-x:auto}.nav a{flex:none;padding:8px 10px}.side .sp,.pw{display:none}.pres{width:auto}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.meta{grid-template-columns:minmax(0,1fr)}.hide-m{display:none}.stepper div{font-size:0}.stepper .c{font-size:11px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><div class="av" id="av">SA</div><div><b id="org">Sua Assessoria</b><small>Gestão de cidadania</small></div></div>
+  <nav class="nav" id="nav">
+    <a href="#painel" data-v="painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Painel</a>
+    <a href="#processos" data-v="processos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Processos</a>
+    <a href="#familia" data-v="familia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.4.2 4 1.7 4.6 4.5"/></svg>Ficha da família</a>
+    <a href="#automacoes" data-v="automacoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Automações</a>
+  </nav>
+  <div class="sp"></div>
+  <button class="pres" id="tourBtn">▶ Apresentar</button>
+  <p class="pw">Dados de demonstração</p>
+</aside>
+
+<main>
+<!-- PAINEL -->
+<section class="view" id="v-painel">
+  <div class="hd"><div><h1>Bom dia, equipe 👋</h1><p>Visão geral dos processos de cidadania · dados de demonstração</p></div></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="g2">
+    <div class="card att" id="att"><h2>Precisa da sua atenção hoje</h2><ul id="attl"></ul></div>
+    <div class="card" id="fases"><h2>Processos por fase</h2><div id="hbars"></div></div>
+  </div>
+</section>
+
+<!-- PROCESSOS -->
+<section class="view" id="v-processos">
+  <div class="hd"><div><h1>Processos</h1><p>Todas as famílias, do primeiro contato ao passaporte</p></div></div>
+  <div class="tools" id="tools"><input class="search" id="q" placeholder="Buscar família ou cliente" aria-label="Buscar"></div>
+  <div class="card" style="padding:6px 8px;overflow-x:auto"><table><thead><tr><th>Família</th><th class="hide-m">Via</th><th>Fase</th><th class="hide-m">Progresso</th><th>Pendências</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<!-- FICHA -->
+<section class="view" id="v-familia">
+  <button class="back" data-go="processos">← Processos</button>
+  <div class="hd"><div><h1 id="fn"></h1><p id="fsub"></p></div></div>
+  <div class="stepper" id="stepper"></div>
+  <div class="meta" id="meta"></div>
+  <div class="g2">
+    <div class="card" id="docbox"><h2>Checklist de documentos</h2><ul class="docs" id="docs"></ul></div>
+    <div>
+      <div class="card" id="advbox"><h2>Próximo passo</h2><div class="wa" id="wapre"></div><button class="adv" id="adv"></button></div>
+      <div class="card" style="margin-top:18px"><h2>Histórico</h2><ul class="tl" id="tl"></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOMAÇÕES -->
+<section class="view" id="v-automacoes">
+  <div class="hd"><div><h1>Automações de WhatsApp</h1><p>Mensagens que saem sozinhas, no momento certo, com o nome do cliente</p></div></div>
+  <div class="card" id="rules"></div>
+</section>
+</main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="tour" id="tour" role="dialog" aria-label="Apresentação"><div class="tx"><small id="tn"></small><p id="tt"></p></div><button id="tp">Voltar</button><button class="nx" id="tnx">Próximo</button><button id="tx" aria-label="Fechar">✕</button></div>
+
+<script>
+{
+const qs=new URLSearchParams(location.search),ORG=(qs.get("empresa")||"Sua Assessoria").slice(0,40);
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("#org").textContent=ORG;$("#av").textContent=ORG.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();document.title=ORG+" · Gestão de Cidadania";
+const PH=["Análise","Documentos","Tradução e apostila","Protocolo","Aguardando decisão","Reconhecida","Passaporte"];
+const D0=["Certidão de nascimento italiana do antenato","Certidão de casamento do antenato","Certidões brasileiras da linha","Certidão negativa de naturalização","Traduções juramentadas","Apostilas de Haia","Documentos pessoais dos requerentes"];
+const F=[["ros","Família Rossetto","Mariana Rossetto",3,1,"Judicial · Tribunal de Veneza","Giuseppe Rossetto · Feltre (BL)"],["bor","Família Bortolin","Paulo Bortolin",6,4,"Judicial · Tribunal de Veneza","Luigi Bortolin · Treviso"],["zan","Família Zanella","Cláudia Zanella",4,2,"Judicial · Tribunal de Roma","Teresa Zanella · Vicenza"],["mor","Família Moretti","Ricardo Moretti",2,3,"Administrativa · Comune","Pietro Moretti · Mantova"],["fer","Família Ferrante","Juliana Ferrante",5,5,"Judicial · Tribunal de Napoli","Carmine Ferrante · Salerno"],["dal","Família Dal Pra","Bruno Dal Pra",1,0,"A definir","Antonio Dal Pra · Belluno"],["cap","Família Cappelletti","Sílvia Cappelletti",8,1,"Judicial · Tribunal de Veneza","Giovanni Cappelletti · Padova"],["tof","Família Toffoli","Marcos Toffoli",3,2,"Judicial · Tribunal de Veneza","Angelo Toffoli · Udine"],["laz","Família Lazzari","Renata Lazzari",4,4,"Judicial · Tribunal de Roma","Mario Lazzari · Cremona"],["gas","Família Gasparini","Felipe Gasparini",2,6,"Administrativa · Consulado","Lucia Gasparini · Parma"]]
+ .map(([id,n,c,p,ph,via,ant])=>({id,n,c,p,ph,via,ant,
+   docs:D0.map((d,i)=>{const r=i<ph+2?"ok":i===ph+2?"i":"w";return{d,s:r}}),
+   log:[["05/12","Fase atual: "+PH[ph]],["14/11","Documentos conferidos pela equipe"],["02/10","Contrato assinado · "+p+" requerente"+(p>1?"s":"")]]}));
+F[0].docs=[{d:"Certidão de nascimento italiana · Giuseppe",s:"i"},{d:"Certidão de casamento · Giuseppe e Angela",s:"ok"},{d:"Certidão de nascimento · Antônio (avô)",s:"ok"},{d:"Certidão negativa de naturalização",s:"ok"},{d:"Certidão de nascimento · Mariana",s:"w"},{d:"RG e CPF · Mariana",s:"w"}];
+F[0].log=[["02/12","Pedido enviado ao Comune di Feltre"],["18/11","3 certidões brasileiras recebidas"],["04/11","Contrato assinado · 3 requerentes"]];
+const ST={ok:["Recebido","t-ok"],i:["Em andamento","t-i"],w:["Com o cliente","t-w"]};
+let sel="ros",saved=212,filter=-1;
+const pct=f=>Math.round((f.ph+f.docs.filter(x=>x.s==="ok").length/f.docs.length)/PH.length*100);
+const first=f=>f.c.split(" ")[0];
+const now=()=>{const d=new Date();return "Hoje "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+
+function painel(){const pend=F.reduce((a,f)=>a+f.docs.filter(x=>x.s==="w").length,0);
+ $("#kpis").innerHTML=[["Processos ativos",148,"+9 este mês"],["Documentos com o cliente",pend*3,"lembretes automáticos ligados"],["Perguntas de status evitadas",saved,"o cliente vê tudo no portal"],["Horas da equipe economizadas",Math.round(saved*9/60)+"h","≈ 9 min por pergunta"]]
+  .map(k=>`<div class="card kpi"><span>${k[0]}</span><b>${k[1]}</b><em>${k[2]}</em></div>`).join("");
+ const att=[["#a35d00","Família Cappelletti","2 documentos com o cliente há 9 dias","cap"],["#2457a6","Família Rossetto","Certidão de Feltre: prazo do Comune vence em 6 dias","ros"],["#7a1f2b","Família Bortolin","Sentença prevista para janeiro · avisar a família","bor"],["#0f7a64","Família Ferrante","Cidadania reconhecida · iniciar AIRE e passaporte","fer"]];
+ $("#attl").innerHTML=att.map(a=>`<li><i class="dot" style="background:${a[0]}"></i><span><b>${a[1]}</b><small>${a[2]}</small></span><button class="lnk" data-open="${a[3]}">Abrir</button></li>`).join("");
+ const mx=Math.max(...PH.map((_,i)=>F.filter(f=>f.ph===i).length*14+3));
+ $("#hbars").innerHTML=PH.map((p,i)=>{const n=F.filter(f=>f.ph===i).length*14+3;return `<div class="hb"><span>${p}</span><div class="t"><i style="width:${n/mx*100}%"></i></div><b>${n}</b></div>`}).join("")}
+
+function processos(){$("#tools").innerHTML=`<input class="search" id="q" placeholder="Buscar família ou cliente" aria-label="Buscar" value="${esc(processos.q||"")}">`+["Todas",...PH].map((p,i)=>`<button class="chip${filter===i-1?" on":""}" data-f="${i-1}">${p}</button>`).join("");
+ rows()}
+function rows(){const q=(processos.q||"").toLowerCase();
+ $("#rows").innerHTML=F.filter(f=>(filter<0||f.ph===filter)&&(f.n+f.c).toLowerCase().includes(q)).map(f=>{const w=f.docs.filter(x=>x.s==="w").length,P=pct(f);
+  return `<tr data-open="${f.id}"><td><strong>${esc(f.n)}</strong><small>${esc(f.c)} · ${f.p} req.</small></td><td class="hide-m">${esc(f.via.split(" · ")[0])}</td><td><span class="tag t-b">${PH[f.ph]}</span></td><td class="hide-m"><div class="pg"><div class="t"><i style="width:${P}%"></i></div><b>${P}%</b></div></td><td>${w?`<span class="tag t-w">${w} com o cliente</span>`:`<span class="tag t-ok">Em dia</span>`}</td></tr>`}).join("")||`<tr><td colspan="5" style="color:var(--mute)">Nenhuma família encontrada.</td></tr>`}
+
+function ficha(){const f=F.find(x=>x.id===sel),nx=PH[f.ph+1];
+ $("#fn").textContent=f.n;$("#fsub").textContent=f.c+" · "+f.p+" requerente"+(f.p>1?"s":"");
+ $("#stepper").innerHTML=PH.map((p,i)=>`<div class="${i<f.ph?"d":i===f.ph?"c":""}">${p}</div>`).join("");
+ $("#meta").innerHTML=`<div>Via<b>${esc(f.via)}</b></div><div>Antenato<b>${esc(f.ant)}</b></div><div>Progresso<b>${pct(f)}%</b></div>`;
+ $("#docs").innerHTML=f.docs.map((x,i)=>`<li><span>${esc(x.d)}</span><em class="tag ${ST[x.s][1]}">${ST[x.s][0]}</em>${x.s==="w"?`<button class="mini" data-rem="${i}">Lembrar</button>`:""}</li>`).join("");
+ $("#wapre").innerHTML=nx?`<b>WhatsApp que ${esc(first(f))} vai receber</b>Olá ${esc(first(f))}! Boa notícia: seu processo avançou para “${nx}”. Você acompanha tudo pelo seu portal.`:`<b>Processo concluído</b>Passaporte emitido. Hora de pedir uma indicação 🙂`;
+ $("#adv").textContent=nx?"Avançar para "+nx:"Concluído";$("#adv").disabled=!nx;
+ $("#tl").innerHTML=f.log.map(l=>`<li><time>${esc(l[0])}</time>${esc(l[1])}</li>`).join("")}
+
+const R=[["Mudança de fase","Sempre que a equipe avança uma fase, o cliente é avisado.","Olá {nome}! Seu processo avançou para “{fase}”. Acompanhe pelo portal.",1],["Documento pendente há 7 dias","Lembrete gentil, sem a equipe precisar cobrar.","Oi {nome}! Para seguir, ainda falta: {documento}. Envie a foto direto pelo portal.",1],["Documento recebido","Confirmação na hora, o cliente para de perguntar se chegou.","Recebemos seu documento “{documento}”. Obrigado!",1],["Atualização mensal","Mesmo quando nada muda, o cliente sabe que o processo está andando.","Oi {nome}! Seu processo segue em “{fase}”. Próximo passo previsto: {proximo}.",0]];
+function automacoes(){$("#rules").innerHTML=R.map((r,i)=>`<div class="rule"><div><b>${r[0]}</b><p>${r[1]}</p><q>${esc(r[2])}</q></div><button class="sw${r[3]?" on":""}" data-sw="${i}" aria-label="Ligar ou desligar: ${r[0]}" aria-pressed="${!!r[3]}"></button></div>`).join("")}
+
+function toast(t){const e=$("#toast");e.innerHTML=`<b>WhatsApp enviado</b>${esc(t)}`;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),4000)}
+function show(v){if(!["painel","processos","familia","automacoes"].includes(v))v="painel";
+ document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+ document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+ ({painel,processos,familia:ficha,automacoes})[v]();scrollTo(0,0)}
+const route=()=>show(location.hash.slice(1));addEventListener("hashchange",route);
+const go=v=>{if(location.hash==="#"+v)show(v);else location.hash=v};
+
+document.addEventListener("click",e=>{const t=e.target.closest("[data-open],[data-go],[data-f],[data-rem],[data-sw],#adv");if(!t)return;
+ if(t.dataset.open){sel=t.dataset.open;go("familia")}
+ else if(t.dataset.go)go(t.dataset.go);
+ else if(t.dataset.f!==undefined){filter=+t.dataset.f;processos()}
+ else if(t.dataset.rem){const f=F.find(x=>x.id===sel),d=f.docs[+t.dataset.rem].d,m=`Oi ${first(f)}! Para seguir, ainda falta: ${d}. Envie a foto direto pelo portal.`;f.log.unshift([now(),"Lembrete enviado: "+d]);ficha();toast(m)}
+ else if(t.dataset.sw){const r=R[+t.dataset.sw];r[3]=r[3]?0:1;automacoes()}
+ else if(t.id==="adv"){const f=F.find(x=>x.id===sel);if(f.ph>=6)return;f.ph++;f.docs.forEach(x=>{if(x.s==="i")x.s="ok"});saved+=3;
+  const m=`Olá ${first(f)}! Boa notícia: seu processo avançou para “${PH[f.ph]}”. Você acompanha tudo pelo seu portal.`;f.log.unshift([now(),"Fase: "+PH[f.ph]+" · cliente avisado no WhatsApp"]);ficha();toast(m)}});
+document.addEventListener("input",e=>{if(e.target.id==="q"){processos.q=e.target.value;rows()}});
+
+const T=[["painel","#kpis","Este é o painel da assessoria: processos ativos, documentos parados com o cliente e quantas perguntas de status o sistema já evitou."],
+ ["painel","#att","Toda manhã a equipe sabe o que fazer: o que está atrasado, que prazo vence e quem precisa ser avisado."],
+ ["processos","#rows","Todas as famílias num só lugar, com fase, progresso e pendências. Acabou a planilha e o grupo de WhatsApp."],
+ ["familia","#docbox","A ficha da família: checklist de documentos com status. O que está com o cliente aparece em amarelo, e “Lembrar” cobra por WhatsApp."],
+ ["familia","#advbox","Ao avançar a fase, o cliente recebe esta mensagem na hora, e o portal dele se atualiza sozinho. Experimente clicar."],
+ ["automacoes","#rules","As automações trabalham por vocês: lembretes, confirmações e atualizações mensais, com o nome do cliente."],
+ ["painel","#kpis","Resultado: menos tempo respondendo status, menos processo parado e clientes que indicam mais. Quanto tempo a sua equipe gasta hoje com isso?"]];
+let st=0;
+function step(i){st=Math.max(0,Math.min(T.length-1,i));document.querySelectorAll(".hl").forEach(x=>x.classList.remove("hl"));
+ const [v,s,t]=T[st];go(v);setTimeout(()=>{const el=$(s);el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"center"})},60);
+ $("#tn").textContent=`Passo ${st+1} de ${T.length}`;$("#tt").textContent=t;$("#tnx").textContent=st===T.length-1?"Concluir":"Próximo";$("#tour").classList.add("on")}
+const end=()=>{$("#tour").classList.remove("on");document.querySelectorAll(".hl").forEach(x=>x.classList.remove("hl"))};
+$("#tourBtn").onclick=()=>step(0);$("#tnx").onclick=()=>st===T.length-1?end():step(st+1);$("#tp").onclick=()=>step(st-1);$("#tx").onclick=end;
+addEventListener("keydown",e=>{if(!$("#tour").classList.contains("on"))return;if(e.key==="ArrowRight")$("#tnx").click();if(e.key==="ArrowLeft")step(st-1);if(e.key==="Escape")end()});
+route();
+}
+</script>
+</body>
+</html>
