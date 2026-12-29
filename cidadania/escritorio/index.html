@@ -128,7 +128,7 @@ td strong{display:block}td small{color:var(--mute);font-size:12px}
     <a href="#processos" data-v="processos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Processos</a>
     <a href="#familia" data-v="familia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.4.2 4 1.7 4.6 4.5"/></svg>Ficha da família</a>
     <a href="#raiox" data-v="raiox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Raio-X com IA</a>
-    <a href="#automacoes" data-v="automacoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Automações</a>
+    <a href="#automacoes" data-v="automacoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Avisos</a>
   </nav>
   <div class="sp"></div>
   <a class="cli" id="cli" href="../cliente/">Ver o portal do cliente →</a>
@@ -181,7 +181,7 @@ td strong{display:block}td small{color:var(--mute);font-size:12px}
 
 <!-- AUTOMAÇÕES -->
 <section class="view" id="v-automacoes">
-  <div class="hd"><div><h1>Automações de WhatsApp</h1><p>Mensagens que saem sozinhas, no momento certo, com o nome do cliente</p></div></div>
+  <div class="hd"><div><h1>Avisos automáticos</h1><p>Avisos que aparecem no portal do cliente, no momento certo</p></div></div>
   <div class="card" id="rules"></div>
 </section>
 </main>
@@ -210,7 +210,7 @@ const first=f=>f.c.split(" ")[0];
 const now=()=>{const d=new Date();return "Hoje "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
 
 function painel(){const pend=F.reduce((a,f)=>a+f.docs.filter(x=>x.s==="w").length,0);
- $("#kpis").innerHTML=[["Processos ativos",148,"+9 este mês"],["Documentos com o cliente",pend*3,"lembretes automáticos ligados"],["Perguntas de status evitadas",saved,"o cliente vê tudo no portal"],["Horas da equipe economizadas",Math.round(saved*9/60)+"h","≈ 9 min por pergunta"]]
+ $("#kpis").innerHTML=[["Processos ativos",F.length*14+PH.length*3,"+9 este mês"],["Documentos com o cliente",pend*3,"lembretes automáticos ligados"],["Perguntas de status evitadas",saved,"o cliente vê tudo no portal"],["Horas da equipe economizadas",Math.round(saved*9/60)+"h","≈ 9 min por pergunta"]]
   .map(k=>`<div class="card kpi"><span>${k[0]}</span><b>${k[1]}</b><em>${k[2]}</em></div>`).join("");
  const att=[["#7a1f2b","Família Zanella","Certidões completas: rodar o Raio-X com IA antes da tradução","rx"],["#a35d00","Família Cappelletti","2 documentos com o cliente há 9 dias","cap"],["#2457a6","Família Rossetto","Certidão de Feltre: prazo do Comune vence em 6 dias","ros"],["#7a1f2b","Família Bortolin","Sentença prevista para janeiro · avisar a família","bor"],["#0f7a64","Família Ferrante","Cidadania reconhecida · iniciar AIRE e passaporte","fer"]];
  $("#attl").innerHTML=att.map(a=>`<li><i class="dot" style="background:${a[0]}"></i><span><b>${a[1]}</b><small>${a[2]}</small></span><button class="lnk" data-open="${a[3]}">Abrir</button></li>`).join("");
@@ -228,11 +228,11 @@ function ficha(){const f=F.find(x=>x.id===sel),nx=PH[f.ph+1];
  $("#stepper").innerHTML=PH.map((p,i)=>`<div class="${i<f.ph?"d":i===f.ph?"c":""}">${p}</div>`).join("");
  $("#meta").innerHTML=`<div>Via<b>${esc(f.via)}</b></div><div>Antenato<b>${esc(f.ant)}</b></div><div>Progresso<b>${pct(f)}%</b></div>`;
  $("#docs").innerHTML=f.docs.map((x,i)=>`<li><span>${esc(x.d)}</span><em class="tag ${ST[x.s][1]}">${ST[x.s][0]}</em>${x.s==="w"?`<button class="mini" data-rem="${i}">Lembrar</button>`:""}</li>`).join("");
- $("#wapre").innerHTML=nx?`<b>WhatsApp que ${esc(first(f))} vai receber</b>Olá ${esc(first(f))}! Boa notícia: seu processo avançou para “${nx}”. Você acompanha tudo pelo seu portal.`:`<b>Processo concluído</b>Passaporte emitido. Hora de pedir uma indicação 🙂`;
+ $("#wapre").innerHTML=nx?`<b>Aviso que ${esc(first(f))} vai ver no portal</b>Olá ${esc(first(f))}! Boa notícia: seu processo avançou para “${nx}”. Você acompanha tudo pelo seu portal.`:`<b>Processo concluído</b>Passaporte emitido. Hora de pedir uma indicação 🙂`;
  $("#adv").textContent=nx?"Avançar para "+nx:"Concluído";$("#adv").disabled=!nx;
  $("#tl").innerHTML=f.log.map(l=>`<li><time>${esc(l[0])}</time>${esc(l[1])}</li>`).join("")}
 
-const R=[["Assistente com IA no WhatsApp, 24 horas","O cliente pergunta “como está meu processo?” e a IA responde com os dados reais da família. O que ela não souber, passa para a equipe.","Seu processo está em “Busca de documentos” (38%). Aguardamos a certidão do bisavô, pedida ao Comune di Feltre em 02/12. Da sua parte, falta: RG e CPF.",1],["Mudança de fase","Sempre que a equipe avança uma fase, o cliente é avisado.","Olá {nome}! Seu processo avançou para “{fase}”. Acompanhe pelo portal.",1],["Documento pendente há 7 dias","Lembrete gentil, sem a equipe precisar cobrar.","Oi {nome}! Para seguir, ainda falta: {documento}. Envie a foto direto pelo portal.",1],["Documento recebido","Confirmação na hora, o cliente para de perguntar se chegou.","Recebemos seu documento “{documento}”. Obrigado!",1],["Atualização mensal","Mesmo quando nada muda, o cliente sabe que o processo está andando.","Oi {nome}! Seu processo segue em “{fase}”. Próximo passo previsto: {proximo}.",0]];
+const R=[["Mudança de fase","Sempre que a equipe avança uma fase, o cliente é avisado.","Olá {nome}! Seu processo avançou para “{fase}”. Acompanhe pelo portal.",1],["Documento pendente há 7 dias","Lembrete gentil, sem a equipe precisar cobrar.","Oi {nome}! Para seguir, ainda falta: {documento}. Envie a foto direto pelo portal.",1],["Documento recebido","Confirmação na hora, o cliente para de perguntar se chegou.","Recebemos seu documento “{documento}”. Obrigado!",1],["Atualização mensal","Mesmo quando nada muda, o cliente sabe que o processo está andando.","Oi {nome}! Seu processo segue em “{fase}”. Próximo passo previsto: {proximo}.",0]];
 function automacoes(){$("#rules").innerHTML=R.map((r,i)=>`<div class="rule"><div><b>${r[0]}</b><p>${r[1]}</p><q>${esc(r[2])}</q></div><button class="sw${r[3]?" on":""}" data-sw="${i}" aria-label="Ligar ou desligar: ${r[0]}" aria-pressed="${!!r[3]}"></button></div>`).join("")}
 
 
@@ -255,9 +255,9 @@ function raiox(){
  RXF.map((f,i)=>`<div class="fd" style="animation-delay:${i*.12}s"><div class="tp"><b>${f[2]}</b><span class="tag ${f[0]==="r"?"t-r":f[0]==="w"?"t-w":"t-ok"}">${f[1]}</span></div>
  <div class="cmp"><div class="paper${f[0]==="o"?" okp":""}"><small>${f[3][0]}</small><p>${f[3][1]}</p></div><div class="paper${f[0]==="o"?" okp":""}"><small>${f[4][0]}</small><p>${f[4][1]}</p></div></div>
  <div class="todo2"><b>O que fazer:</b> ${f[5]}</div></div>`).join("")+
- `<div class="rxa"><button class="p1" id="rxret">Gerar pedidos de retificação (2)</button><button class="p2" id="rxcli">Avisar a família no WhatsApp</button></div>`}
+ `<div class="rxa"><button class="p1" id="rxret">Gerar pedidos de retificação (2)</button><button class="p2" id="rxcli">Avisar a família no portal</button></div>`}
 function scan(){rx.st="run";rx.n=0;raiox();const tick=()=>{rx.n++;if(rx.n>=RXD.length){setTimeout(()=>{rx.st="done";raiox()},500);return}raiox();setTimeout(tick,420)};setTimeout(tick,420)}
-function toast(t){const e=$("#toast");e.innerHTML=`<b>WhatsApp enviado</b>${esc(t)}`;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),4000)}
+function toast(t){const e=$("#toast");e.innerHTML=`<b>Aviso publicado no portal</b>${esc(t)}`;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),4000)}
 function show(v){if(!["painel","processos","familia","raiox","automacoes"].includes(v))v="painel";
  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
@@ -275,14 +275,14 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-open],[dat
  else if(t.dataset.rem){const f=F.find(x=>x.id===sel),d=f.docs[+t.dataset.rem].d,m=`Oi ${first(f)}! Para seguir, ainda falta: ${d}. Envie a foto direto pelo portal.`;f.log.unshift([now(),"Lembrete enviado: "+d]);ficha();toast(m)}
  else if(t.dataset.sw){const r=R[+t.dataset.sw];r[3]=r[3]?0:1;automacoes()}
  else if(t.id==="adv"){const f=F.find(x=>x.id===sel);if(f.ph>=6)return;f.ph++;f.docs.forEach(x=>{if(x.s==="i")x.s="ok"});saved+=3;
-  const m=`Olá ${first(f)}! Boa notícia: seu processo avançou para “${PH[f.ph]}”. Você acompanha tudo pelo seu portal.`;f.log.unshift([now(),"Fase: "+PH[f.ph]+" · cliente avisado no WhatsApp"]);ficha();toast(m)}});
+  const m=`Olá ${first(f)}! Boa notícia: seu processo avançou para “${PH[f.ph]}”. Você acompanha tudo pelo seu portal.`;f.log.unshift([now(),"Fase: "+PH[f.ph]+" · cliente avisado no portal"]);ficha();toast(m)}});
 document.addEventListener("input",e=>{if(e.target.id==="q"){processos.q=e.target.value;rows()}});
 
 const T=[["painel","#kpis","Este é o painel da assessoria: processos ativos, documentos parados com o cliente e quantas perguntas de status o sistema já evitou."],
  ["painel","#att","Toda manhã a equipe sabe o que fazer: o que está atrasado, que prazo vence e quem precisa ser avisado."],
- ["processos","#rows","Todas as famílias num só lugar, com fase, progresso e pendências. Acabou a planilha e o grupo de WhatsApp."],
- ["familia","#docbox","A ficha da família: checklist de documentos com status. O que está com o cliente aparece em amarelo, e “Lembrar” cobra por WhatsApp."],
- ["familia","#advbox","Ao avançar a fase, o cliente recebe esta mensagem na hora, e o portal dele se atualiza sozinho. Experimente clicar."],
+ ["processos","#rows","Todas as famílias num só lugar, com fase, progresso e pendências. Acabou a planilha e a troca de mensagens soltas."],
+ ["familia","#docbox","A ficha da família: checklist de documentos com status. O que está com o cliente aparece em amarelo, e “Lembrar” publica o aviso no portal."],
+ ["familia","#advbox","Ao avançar a fase, o portal do cliente se atualiza e mostra este aviso. Experimente clicar."],
  ["raiox","#rxdocs","O diferencial: antes de traduzir, a IA lê todas as certidões e compara nomes, datas e filiações. Clique em “Analisar com IA”."],
  ["raiox","#rxpanel","Em segundos ela aponta o que travaria o processo no tribunal, mostra onde está cada erro e já diz qual retificação pedir e em qual cartório."],
  ["automacoes","#rules","As automações trabalham por vocês: lembretes, confirmações e atualizações mensais, com o nome do cliente."],

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f3f4;--card:#fff;--ink:#1d1a1c;--mute:#6d6468;--line:#ece5e7;--bur:#7a1f2b;--bur2:#5e1621;--soft:#f6ecee;--ok:#0f7a64;--okb:#e3f4ef;--wait:#9a5800;--waitb:#fdf0dc;--inf:#2457a6;--infb:#e8effb;--gold:#e9c46a;--wa:#25d366;--wad:#075e54}
+:root{--bg:#f6f3f4;--card:#fff;--ink:#1d1a1c;--mute:#6d6468;--line:#ece5e7;--bur:#7a1f2b;--bur2:#5e1621;--soft:#f6ecee;--ok:#0f7a64;--okb:#e3f4ef;--wait:#9a5800;--waitb:#fdf0dc;--inf:#2457a6;--infb:#e8effb;--gold:#e9c46a;}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
 button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:600}
@@ -178,7 +178,6 @@ body.phone .tabs,body.mob .tabs{display:grid}
 body.desk .push{position:fixed;left:auto;right:20px;top:76px;width:360px}
 .push.show{transform:none;opacity:1}
 .push b{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ok)}
-.push b i{width:18px;height:18px;border-radius:5px;background:var(--wa);display:inline-block}
 .push small{display:block;color:var(--mute);font-size:11px;margin-top:4px}
 </style>
   <nav class="tabs" id="tabs">
@@ -189,42 +188,6 @@ body.desk .push{position:fixed;left:auto;right:20px;top:76px;width:360px}
     <button data-t="msgs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Mensagens<span class="badge bm"></span></button>
   </nav>
 
-<style>
-/* WhatsApp assistant */
-.wa{display:none;flex-direction:column;background:#efeae2;z-index:12;overflow:hidden}
-.wa.open{display:flex}
-body.desk .wa{position:fixed;right:20px;bottom:20px;width:380px;height:min(620px,calc(100vh - 100px));border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
-body.phone .wa,body.mob .wa{position:absolute;inset:0}
-.wah{background:var(--wad);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 12px}
-body.phone .wah{padding-top:36px}
-.wah i{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--wad);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;flex:none}
-.wah div{flex:1}.wah b{display:block;font-size:15px}.wah small{opacity:.8;font-size:12px}
-.wah button{background:none;color:#fff;min-height:36px;padding:0 10px;font-size:18px}
-.wab{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
-.bb{max-width:85%;padding:8px 11px;border-radius:10px;font-size:14px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-line}
-.bb.me{align-self:flex-end;background:#d9fdd3;border-top-right-radius:2px}
-.bb.bot{align-self:flex-start;background:#fff;border-top-left-radius:2px}
-.bb small{display:block;text-align:right;font-size:10px;color:#667781;margin-top:2px}
-.bb.ai::before{content:"✦ Assistente com IA";display:block;font-size:10px;font-weight:700;color:var(--ok);margin-bottom:2px}
-.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 14px}
-.typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#999;margin:0 2px;animation:tp 1s infinite}
-.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
-@keyframes tp{0%,100%{opacity:.3}50%{opacity:1}}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 10px 2px}
-.chips button{flex:none;background:#fff;color:var(--wad);border:1px solid #cfe3dc;min-height:34px;padding:0 12px;font-size:13px;border-radius:18px}
-.wai{display:flex;gap:8px;padding:8px 10px 12px}
-.wai input{flex:1;border:0;border-radius:22px;padding:0 16px;min-height:44px;font-size:16px;background:#fff}
-.wai button{background:var(--wad);color:#fff;border-radius:50%;width:44px;padding:0}
-.wafab{position:fixed;right:22px;bottom:22px;background:var(--wa);color:#fff;border-radius:30px;min-height:54px;padding:0 20px 0 16px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px rgba(7,94,84,.35);z-index:11}
-body.phone .wafab{display:none}
-body.mob .wafab{min-height:48px;padding:0 14px;bottom:86px;right:14px;font-size:13px}
-</style>
-  <div class="wa" id="wa" role="dialog" aria-label="WhatsApp da assessoria">
-    <div class="wah"><i id="wav">SA</i><div><b id="wan">Sua Assessoria</b><small>online · assistente responde na hora</small></div><button id="waX" aria-label="Fechar">✕</button></div>
-    <div class="wab" id="wab"></div>
-    <div class="chips" id="chips"></div>
-    <form class="wai" id="waf"><input id="wain" placeholder="Mensagem" autocomplete="off" aria-label="Mensagem"><button aria-label="Enviar">➤</button></form>
-  </div>
 </div>
 
 <style>
@@ -257,9 +220,8 @@ body.phone .demo,body.mob .demo{display:none}
 <aside class="panel">
   <div class="mode" role="group" aria-label="Ver como"><button data-m="desk">💻 Computador</button><button class="on" data-m="phone">📱 Celular</button></div>
   <h3>Assim o seu cliente acompanha o processo</h3>
-  <p>Ele vê a etapa, a árvore da família e o que falta enviar, e tira dúvidas no WhatsApp com o assistente.</p>
+  <p>Ele vê a etapa, a árvore da família e o que falta enviar. Os avisos chegam ali mesmo.</p>
   <button class="act" data-a="adv">Simular: a equipe avançou a fase<span>O cliente recebe o aviso e a árvore acende</span></button>
-  <button class="act" data-a="wa">Abrir o WhatsApp do cliente<span>Pergunte “como está meu processo?”</span></button>
   <button class="act" data-a="rem">Simular: lembrete de documento<span>Cobrança automática e gentil</span></button>
   <button class="act" data-a="reset">Recomeçar a demonstração<span>Volta ao início</span></button>
   <p class="small">Família, documentos e mensagens de demonstração.</p>
@@ -267,7 +229,6 @@ body.phone .demo,body.mob .demo{display:none}
 </div>
 
 <div class="demo" id="demo"><small>Demonstração</small><button data-a="adv">Equipe avançou a fase</button><button data-a="rem">Lembrete</button><button data-a="reset">Recomeçar</button></div>
-<button class="wafab" id="wafab" data-a="wa"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.2z"/></svg>Tirar dúvida no WhatsApp</button>
 
 <div class="modal" id="modal" role="dialog" aria-label="Compartilhar">
   <div class="sc"><div class="scard"><div class="fl"><i style="background:#009246"></i><i style="background:#fff"></i><i style="background:#ce2b37"></i></div>
@@ -281,7 +242,7 @@ body.phone .demo,body.mob .demo{display:none}
 {
 const qs=new URLSearchParams(location.search),ORG=(qs.get("empresa")||"Sua Assessoria").slice(0,40),INI=ORG.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-$("#org").textContent=ORG;$("#av").textContent=INI;$("#wav").textContent=INI;$("#wan").textContent=ORG;$("#scorg").textContent="Com "+ORG;document.title=ORG+" · Meu processo";
+$("#org").textContent=ORG;$("#av").textContent=INI;$("#scorg").textContent="Com "+ORG;document.title=ORG+" · Meu processo";
 const PH=[["Análise da árvore genealógica","Conferimos quem tem direito e qual a melhor via."],["Busca de documentos","Localizamos as certidões no Brasil e na Itália."],["Tradução e apostila","Traduções juramentadas e apostila de Haia de cada documento."],["Protocolo","Seu processo é protocolado no Tribunal de Veneza."],["Aguardando decisão","O juiz analisa o pedido."],["Cidadania reconhecida","Registro das suas certidões na Itália."],["Passaporte","Inscrição no AIRE e agendamento do passaporte."]];
 const NEXT=["Vamos definir a via do processo com você.","Aguardando a certidão do bisavô Giuseppe, pedida ao Comune di Feltre em 02/12. Prazo médio: 3 a 6 semanas.","Traduzir e apostilar as certidões. Prazo médio: 3 semanas.","Protocolar o processo no Tribunal de Veneza.","Aguardar a sentença. Avisaremos você na hora.","Registrar suas certidões no Comune.","Agendar seu passaporte no consulado."];
 const P=[["giu","Giuseppe Rossetto","Feltre (BL), 1878",40,20,1],["ang","Angela Zanette","1884",190,20,0],["ant","Antônio Rossetto","Caxias do Sul, 1912",40,120,1],["lou","Lourdes Bassani","1915",190,120,0],["car","Carlos Rossetto","Caxias do Sul, 1950",40,220,1],["hel","Helena Moraes","1953",190,220,0],["mar","Mariana Rossetto","Porto Alegre, 1984",40,320,2],["ped","Pedro Rossetto","Porto Alegre, 1987",190,320,2],["luc","Lucas Rossetto","São Paulo, 2012",40,420,2]];
@@ -292,8 +253,7 @@ function reset(){S={ph:1,unread:0,docs:[
  ["car","Certidão de nascimento · Carlos (pai)","ok","Recebido em 22/11"],["car","Certidão de casamento · Carlos e Helena","ok","Recebido em 22/11"],
  ["mar","Sua certidão de nascimento","w","Envie uma foto ou PDF"],["mar","Seu RG e CPF","w","Envie uma foto ou PDF"],
  ["ped","Certidão de nascimento · Pedro","ok","Recebido em 29/11"],["luc","Certidão de nascimento · Lucas","w","Envie uma foto ou PDF"]].map(([p,d,s,n])=>({p,d,s,n})),
- msgs:[{t:"Hoje 09:12",m:"Seu pedido da certidão do bisavô Giuseppe foi enviado ao Comune di Feltre. Prazo médio: 3 a 6 semanas."},{t:"18/11 · 16:40",m:"Recebemos 3 certidões. Obrigado, Mariana!"}],
- chat:[{me:0,m:`Olá, Mariana! Sou o assistente da ${ORG}. Posso te dizer na hora como está o seu processo, o que falta e os próximos passos. É só perguntar 🙂`,t:"09:00",ai:1}],lit:null}}
+ msgs:[{t:"Hoje 09:12",m:"Seu pedido da certidão do bisavô Giuseppe foi enviado ao Comune di Feltre. Prazo médio: 3 a 6 semanas."},{t:"18/11 · 16:40",m:"Recebemos 3 certidões. Obrigado, Mariana!"}],lit:null}}
 const okN=()=>S.docs.filter(x=>x.s==="ok").length;
 const pct=()=>Math.round((S.ph+okN()/S.docs.length)/PH.length*100);
 const hm=()=>{const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
@@ -325,49 +285,31 @@ function render(){const Pc=pct(),C=2*Math.PI*38,w=S.docs.filter(x=>x.s==="w");
  $("#dlist").innerHTML=S.docs.map((x,i)=>`<div class="doc ${x.s}"><div class="ic">${x.s==="ok"?"✓":x.s==="w"?"!":"⋯"}</div><span>${esc(x.d)}<small>${esc(x.n)}</small></span>${x.s==="w"?`<label class="upl">Enviar<input type="file" accept="image/*,.pdf" data-u="${i}" aria-label="Enviar ${esc(x.d)}"></label>`:""}</div>`).join("");
  $("#tl").innerHTML=PH.map((p,i)=>`<li data-n="${i+1}" class="${i<S.ph?"d":i===S.ph?"c":""}"><b>${p[0]}</b><p>${p[1]}</p>${i===S.ph?`<span class="now">Você está aqui</span>`:""}</li>`).join("");
  $("#mlist").innerHTML=S.msgs.map((x,i)=>`<div class="msg${i<S.unread?" new":""}">${esc(x.m)}<time>${esc(x.t)}</time></div>`).join("");
- $$(".bd").forEach(b=>{b.textContent=w.length;b.hidden=!w.length});$$(".bm").forEach(b=>{b.textContent=S.unread;b.hidden=!S.unread});
- chat()}
+ $$(".bd").forEach(b=>{b.textContent=w.length;b.hidden=!w.length});$$(".bm").forEach(b=>{b.textContent=S.unread;b.hidden=!S.unread})}
 
 function nodeInfo(id,n){const p=P.find(x=>x[0]===id),ds=S.docs.filter(x=>x.p===id),el=$("#ni"+n);
  el.classList.remove("hidden");el.innerHTML=`<b>${esc(p[1])}</b> · ${esc(p[2])}${p[5]===2?" · requerente":p[5]===0?" · cônjuge":""}`+(ds.length?`<ul>${ds.map(d=>`<li>${esc(d.d.split(" · ")[0])}: <b style="font-size:13px;color:${COL[d.s][1]}">${d.s==="ok"?"recebida":d.s==="i"?"em busca":"falta enviar"}</b></li>`).join("")}</ul>`:`<div class="sub" style="font-size:13px">Não precisamos de documentos dela para o seu processo.</div>`)}
-
-/* chat */
-function chat(){$("#wab").innerHTML=S.chat.map(c=>`<div class="bb ${c.me?"me":"bot"}${c.ai?" ai":""}">${esc(c.m)}<small>${c.t}</small></div>`).join("")+(chat.typing?`<div class="typing"><span></span><span></span><span></span></div>`:"");
- $("#wab").scrollTop=1e6;
- $("#chips").innerHTML=["Como está meu processo?","O que falta eu enviar?","Quando sai a sentença?","Quanto falta para o passaporte?"].map(q=>`<button type="button" data-q="${q}">${q}</button>`).join("")}
-function answer(q){const s=q.toLowerCase(),w=S.docs.filter(x=>x.s==="w"),i=S.docs.filter(x=>x.s==="i");
- if(/falt|enviar|envio|document|pendent/.test(s))return w.length?`Falta você enviar ${w.length} documento${w.length>1?"s":""}:\n${w.map(x=>"• "+x.d).join("\n")}\n\nVocê pode mandar a foto direto pelo portal, na aba Documentos.`:"Você já enviou tudo o que precisávamos ✅ Agora é com a nossa equipe.";
- if(/senten|juiz|prazo|quando|demora|tempo|decis/.test(s))return S.ph<3?`Seu processo ainda está em “${PH[S.ph][0]}”. Depois do protocolo no Tribunal de Veneza, a estimativa da equipe é de 12 a 18 meses até a sentença. Assim que protocolarmos, eu te aviso aqui.`:S.ph<5?`Seu processo já está no Tribunal de Veneza. Pela estimativa da equipe, a sentença deve sair em 12 a 18 meses contados do protocolo. Você recebe o aviso aqui no mesmo dia.`:"Sua cidadania já foi reconhecida 🎉 Agora seguimos com o registro e o passaporte.";
- if(/passaport/.test(s))return `Faltam ${6-S.ph} etapa${6-S.ph===1?"":"s"} até o passaporte: ${PH.slice(S.ph+1).map(p=>p[0]).join(" → ")||"já estamos na última!"}.`;
- if(/status|processo|como est|andamento|fase|etapa|novidade/.test(s))return `Seu processo está em “${PH[S.ph][0]}” (${pct()}% concluído).\n\n${NEXT[S.ph]}${i.length?"":""}${w.length?`\n\nDa sua parte, falta: ${w.map(x=>x.d.replace("Sua ","sua ").replace("Seu ","seu ")).join(", ")}.`:""}`;
- if(/^(oi|olá|ola|bom dia|boa tarde|boa noite|e ai)/.test(s))return "Oi, Mariana! Como posso ajudar? Você pode perguntar como está o processo, o que falta enviar ou quando sai a sentença.";
- return `Essa eu prefiro passar para a equipe da ${ORG}, para te responder com cuidado. Já encaminhei e eles te respondem aqui em até 1 dia útil.`}
-function ask(q){q=q.trim();if(!q||chat.typing)return;S.chat.push({me:1,m:q,t:hm()});chat.typing=1;chat();
- setTimeout(()=>{chat.typing=0;S.chat.push({me:0,m:answer(q),t:hm(),ai:1});chat()},1100)}
-function openWa(o){$("#wa").classList.toggle("open",o);$("#wafab").classList.toggle("hidden",o);if(o)chat()}
 
 /* nav + modes */
 function tab(t){$$(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));$$("[data-t]").forEach(b=>{if(b.closest("nav"))b.classList.toggle("on",b.dataset.t===t)});
  $("#scr").scrollTop=0;if(document.body.classList.contains("desk"))scrollTo(0,0);if(t==="msgs"&&S.unread)setTimeout(()=>{S.unread=0;render()},2500)}
 function mode(m){if(innerWidth<820)m="mob";document.body.className=m;$$("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m))}
-function push(m){const e=$("#push");e.innerHTML=`<b><i></i>WhatsApp · ${esc(ORG)}</b>${esc(m)}<small>Toque para responder</small>`;e.classList.add("show");clearTimeout(push.t);push.t=setTimeout(()=>e.classList.remove("show"),5000)}
-function notify(m){S.msgs.unshift({t:"Hoje "+hm(),m});S.chat.push({me:0,m,t:hm()});S.unread++;render();push(m)}
+function push(m){const e=$("#push");e.innerHTML=`<b>Novo aviso · ${esc(ORG)}</b>${esc(m)}<small>Toque para abrir</small>`;e.classList.add("show");clearTimeout(push.t);push.t=setTimeout(()=>e.classList.remove("show"),5000)}
+function notify(m){S.msgs.unshift({t:"Hoje "+hm(),m});S.unread++;render();push(m)}
 function act(a){if(a==="adv"){if(S.ph>=6)return;S.ph++;const f=S.docs.find(x=>x.s==="i");if(f){f.s="ok";f.n="Recebido agora";S.lit=f.p}
   notify(`Boa notícia, Mariana! ${f?"A certidão do bisavô Giuseppe chegou de Feltre. ":""}Seu processo avançou para “${PH[S.ph][0]}”.`);setTimeout(()=>{S.lit=null},1200)}
  if(a==="rem"){const w=S.docs.find(x=>x.s==="w");notify(w?`Oi Mariana! Para seguir, ainda falta: ${w.d.replace("Sua ","sua ").replace("Seu ","seu ")}. Você pode enviar a foto direto pelo portal.`:"Oi Mariana! Seus documentos estão completos. Seguimos com o processo.")}
- if(a==="wa")openWa(true);
- if(a==="reset"){reset();openWa(false);render();tab("inicio")}}
+ if(a==="reset"){reset();render();tab("inicio")}}
 
-document.addEventListener("click",e=>{const b=e.target.closest("[data-t],[data-m],[data-a],[data-p],[data-q],#push,#waX,#shareBtn,#mClose,#mCopy");if(!b)return;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-t],[data-m],[data-a],[data-p],#push,#shareBtn,#mClose,#mCopy");if(!b)return;
  if(b.dataset.t)tab(b.dataset.t);else if(b.dataset.m)mode(b.dataset.m);else if(b.dataset.a)act(b.dataset.a);
- else if(b.dataset.p)nodeInfo(b.dataset.p,b.dataset.n);else if(b.dataset.q)ask(b.dataset.q);
- else if(b.id==="push"){b.classList.remove("show");openWa(true)}else if(b.id==="waX")openWa(false);
+ else if(b.dataset.p)nodeInfo(b.dataset.p,b.dataset.n);
+ else if(b.id==="push"){b.classList.remove("show");tab("msgs")}
  else if(b.id==="shareBtn")$("#modal").classList.add("open");else if(b.id==="mClose")$("#modal").classList.remove("open");
  else if(b.id==="mCopy"){const txt=`A família Rossetto está voltando para a Itália 🇮🇹 De Giuseppe, que saiu de Feltre em 1878, até o Lucas: 5 gerações e uma cidadania a caminho. Com ${ORG}.`;
   navigator.clipboard?.writeText(txt).then(()=>b.textContent="Copiado ✓",()=>b.textContent="Selecione e copie o texto acima").catch?.(()=>{})}});
 document.addEventListener("keydown",e=>{const n=e.target.closest?.("[data-p]");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();nodeInfo(n.dataset.p,n.dataset.n)}if(e.key==="Escape"){$("#modal").classList.remove("open")}});
 document.addEventListener("change",e=>{const i=e.target.dataset.u;if(i===undefined)return;const d=S.docs[+i];d.s="ok";d.n="Enviado agora pelo app";S.lit=d.p;render();setTimeout(()=>{S.lit=null;notify(`Recebemos “${d.d.replace("Sua ","sua ").replace("Seu ","seu ")}”. Obrigado, Mariana!`)},900)});
-$("#waf").addEventListener("submit",e=>{e.preventDefault();ask($("#wain").value);$("#wain").value=""});
 addEventListener("resize",()=>{if(innerWidth<820&&!document.body.classList.contains("mob"))mode("mob");else if(innerWidth>=820&&document.body.classList.contains("mob"))mode("desk")});
 reset();mode(qs.get("modo")==="celular"?"phone":"desk");render();
 }
