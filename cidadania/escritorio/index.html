@@ -172,7 +172,7 @@ td strong{display:block}td small{color:var(--mute);font-size:12px}
 
 <!-- RAIO-X -->
 <section class="view" id="v-raiox">
-  <div class="hd"><div><h1>Raio-X dos documentos</h1><p>A IA lê as certidões da família e aponta divergências antes do consulado ou do tribunal.</p></div></div>
+  <div class="hd"><div><h1>Raio-X dos documentos <span class="tag t-i">Protótipo</span></h1><p>A IA lê as certidões da família e aponta divergências antes do consulado ou do tribunal.</p></div></div>
   <div class="rx">
     <div class="card" id="rxdocs"><h2>Família Zanella · 6 certidões</h2><div id="rxl"></div><button class="go" id="rxgo">✦ Analisar com IA</button></div>
     <div class="card" id="rxpanel"><div id="rxr"></div></div>
@@ -212,7 +212,7 @@ const now=()=>{const d=new Date();return "Hoje "+String(d.getHours()).padStart(2
 function painel(){const pend=F.reduce((a,f)=>a+f.docs.filter(x=>x.s==="w").length,0);
  $("#kpis").innerHTML=[["Processos ativos",F.length*14+PH.length*3,"+9 este mês"],["Documentos com o cliente",pend*3,"lembretes automáticos ligados"],["Perguntas de status evitadas",saved,"o cliente vê tudo no portal"],["Horas da equipe economizadas",Math.round(saved*9/60)+"h","≈ 9 min por pergunta"]]
   .map(k=>`<div class="card kpi"><span>${k[0]}</span><b>${k[1]}</b><em>${k[2]}</em></div>`).join("");
- const att=[["#7a1f2b","Família Zanella","Certidões completas: rodar o Raio-X com IA antes da tradução","rx"],["#a35d00","Família Cappelletti","2 documentos com o cliente há 9 dias","cap"],["#2457a6","Família Rossetto","Certidão de Feltre: prazo do Comune vence em 6 dias","ros"],["#7a1f2b","Família Bortolin","Sentença prevista para janeiro · avisar a família","bor"],["#0f7a64","Família Ferrante","Cidadania reconhecida · iniciar AIRE e passaporte","fer"]];
+ const att=[["#7a1f2b","Família Zanella","Certidões completas: conferir antes da tradução","rx"],["#a35d00","Família Cappelletti","2 documentos com o cliente há 9 dias","cap"],["#2457a6","Família Rossetto","Certidão de Feltre: prazo do Comune vence em 6 dias","ros"],["#7a1f2b","Família Bortolin","Sentença prevista para janeiro · avisar a família","bor"],["#0f7a64","Família Ferrante","Cidadania reconhecida · iniciar AIRE e passaporte","fer"]];
  $("#attl").innerHTML=att.map(a=>`<li><i class="dot" style="background:${a[0]}"></i><span><b>${a[1]}</b><small>${a[2]}</small></span><button class="lnk" data-open="${a[3]}">Abrir</button></li>`).join("");
  const mx=Math.max(...PH.map((_,i)=>F.filter(f=>f.ph===i).length*14+3));
  $("#hbars").innerHTML=PH.map((p,i)=>{const n=F.filter(f=>f.ph===i).length*14+3;return `<div class="hb"><span>${p}</span><div class="t"><i style="width:${n/mx*100}%"></i></div><b>${n}</b></div>`}).join("")}
@@ -283,8 +283,8 @@ const T=[["painel","#kpis","Este é o painel da assessoria: processos ativos, do
  ["processos","#rows","Todas as famílias num só lugar, com fase, progresso e pendências. Acabou a planilha e a troca de mensagens soltas."],
  ["familia","#docbox","A ficha da família: checklist de documentos com status. O que está com o cliente aparece em amarelo, e “Lembrar” publica o aviso no portal."],
  ["familia","#advbox","Ao avançar a fase, o portal do cliente se atualiza e mostra este aviso. Experimente clicar."],
- ["raiox","#rxdocs","O diferencial: antes de traduzir, a IA lê todas as certidões e compara nomes, datas e filiações. Clique em “Analisar com IA”."],
- ["raiox","#rxpanel","Em segundos ela aponta o que travaria o processo no tribunal, mostra onde está cada erro e já diz qual retificação pedir e em qual cartório."],
+ ["raiox","#rxdocs","Este é um protótipo do nosso próximo passo: antes de traduzir, a IA vai ler as certidões e comparar nomes, datas e filiações. Clique em “Analisar com IA”."],
+ ["raiox","#rxpanel","A ideia é apontar o que pode travar o processo, mostrar onde está cada divergência e sugerir a retificação. A equipe sempre confere. Isso ajudaria vocês?"],
  ["automacoes","#rules","As automações trabalham por vocês: lembretes, confirmações e atualizações mensais, com o nome do cliente."],
  ["painel","#kpis","Resultado: menos tempo respondendo status, menos processo parado e clientes que indicam mais. Quanto tempo a sua equipe gasta hoje com isso?"]];
 let st=0;
