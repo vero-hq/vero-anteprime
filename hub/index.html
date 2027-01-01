@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Hub do Cliente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mut:light-dark(#5c5f6b,#a3a6b8);--acc:#1d2bd8;--acc2:light-dark(#eef0ff,#1a1e3d);--line:light-dark(#e3e5ec,#262a40);--card:light-dark(#ffffff,#141628);--ok:light-dark(#0f7a3d,#4ad08a);--warn:light-dark(#a15c00,#f2b45a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--acc);color:#fff}
+.top .in{max-width:1240px;margin:auto;padding:14px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.brand{font-weight:700;letter-spacing:.2px}
+.brand small{font-weight:400;opacity:.85;margin-left:8px}
+.lang{display:flex;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#fff;padding:8px 16px;border-radius:999px;min-height:40px;font-weight:600}
+.lang button[aria-pressed=true]{background:#fff;color:var(--acc)}
+.hero{max-width:1240px;margin:auto;padding:28px 20px 8px}
+.hero h1{font-size:clamp(32px,5vw,50px);max-width:20ch}
+.hero p{color:var(--mut);max-width:62ch;margin:12px 0 0}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+</style>
+<header class="top"><div class="in">
+  <div class="brand">VERO <small id="t-hub">Hub do Cliente · demonstração</small></div>
+  <div class="lang" role="group" aria-label="Idioma">
+    <button id="l-pt" aria-pressed="true">PT</button><button id="l-it" aria-pressed="false">IT</button>
+  </div>
+</div></header>
+<section class="hero">
+  <h1 id="t-h1">Seu cliente vê o processo sozinho. Sua equipe para de responder "em que fase está?".</h1>
+  <p id="t-lead">À esquerda, o portal como o cliente vê no celular. À direita, o painel do escritório: clique em "Avançar fase" e veja o aviso chegar ao cliente na hora.</p>
+  <div class="note" id="t-note">Escritório, cliente e processo fictícios, só para demonstração.</div>
+</section>
+
+<style>
+.stage{max-width:1240px;margin:auto;padding:24px 20px 40px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.phone{border:10px solid light-dark(#14110f,#2b2f4a);border-radius:38px;background:var(--card);overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,17,15,.45);max-width:400px;width:100%;margin:auto;position:relative}
+.ph-head{background:#123a2c;color:#fff;padding:18px 18px 16px}
+.ph-firm{font-family:Spectral,serif;font-size:20px;font-weight:600}
+.ph-hi{opacity:.85;font-size:14px}
+.ph-body{padding:16px;min-height:440px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.tabs button{border:0;background:none;color:var(--mut);padding:12px 4px;min-height:52px;font-size:13px;font-weight:600;position:relative}
+.tabs button[aria-selected=true]{color:#123a2c}
+:root[data-theme=dark] .tabs button[aria-selected=true]{color:#7fd6b0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs button[aria-selected=true]{color:#7fd6b0}}
+.badge{position:absolute;top:6px;right:18%;background:#d92d20;color:#fff;font-size:11px;border-radius:999px;padding:0 6px;line-height:18px}
+.prog{background:var(--acc2);border-radius:14px;padding:14px}
+.prog b{font-size:15px}
+.bar{height:10px;border-radius:99px;background:var(--line);margin:10px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#123a2c;border-radius:99px;transition:width .6s}
+:root[data-theme=dark] .bar i{background:#7fd6b0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i{background:#7fd6b0}}
+.steps{list-style:none;margin:14px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:8px 0;font-size:14px;align-items:start}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700}
+.done .dot{background:#123a2c;border-color:#123a2c;color:#fff}
+.now .dot{border-color:var(--acc);color:var(--acc)}
+.now span{font-weight:700}
+.todo{color:var(--mut)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.st{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.s-ok{background:light-dark(#e6f5ec,#123222);color:var(--ok)}
+.s-an{background:var(--acc2);color:var(--acc)}
+.s-pe{background:light-dark(#fff3e0,#33240c);color:var(--warn)}
+.up{border:1.5px dashed var(--acc);background:none;color:var(--acc);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;min-height:40px}
+.msg{background:var(--acc2);border-radius:12px;padding:12px;margin-bottom:10px;font-size:14px}
+.msg time{display:block;font-size:12px;color:var(--mut);margin-top:4px}
+.msg.new{outline:2px solid var(--acc)}
+.dl{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.dl b{font-family:Spectral,serif;font-size:20px;line-height:1;color:var(--acc)}
+.dl small{display:block;color:var(--mut);font-size:12px}
+.toast{position:absolute;left:10px;right:10px;top:10px;background:#14163a;color:#eef0ff;border-radius:14px;padding:10px 12px;font-size:13px;transform:translateY(-140%);transition:transform .4s;z-index:3;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.toast.on{transform:none}
+.toast b{color:#9fb0ff;display:block;font-size:12px}
+</style>
+<main class="stage">
+  <div class="phone" aria-label="Portal do cliente">
+    <div class="toast" id="toast" role="status"></div>
+    <div class="ph-head">
+      <div class="ph-firm">Studio Esempio · Cidadania</div>
+      <div class="ph-hi" id="t-hi">Olá, Mariana · Processo judicial nº 2026/1184</div>
+    </div>
+    <div class="ph-body" id="view"></div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="tab-home" aria-selected="true">Processo</button>
+      <button role="tab" id="tab-docs" aria-selected="false">Documentos</button>
+      <button role="tab" id="tab-dates" aria-selected="false">Prazos</button>
+      <button role="tab" id="tab-msgs" aria-selected="false">Avisos</button>
+    </nav>
+  </div>
+
+<style>
+.panel{border:1px solid var(--line);border-radius:18px;padding:24px}
+.panel h2{font-size:clamp(24px,3vw,32px)}
+.panel p{color:var(--mut);margin:8px 0 18px}
+.act{display:flex;flex-wrap:wrap;gap:12px}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:12px;padding:12px 18px;min-height:48px;font-weight:600}
+.btn.alt{background:var(--acc2);color:var(--acc)}
+.btn:disabled{opacity:.45;cursor:default}
+.log{margin-top:18px;font-size:14px;color:var(--mut);min-height:22px}
+.gain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+@media(max-width:600px){.gain{grid-template-columns:minmax(0,1fr)}}
+.gain div{background:var(--acc2);border-radius:14px;padding:16px}
+.gain b{display:block;font-size:16px;margin-bottom:4px}
+.gain span{font-size:14px;color:var(--mut)}
+</style>
+  <section class="panel">
+    <h2 id="t-ph">Painel do escritório</h2>
+    <p id="t-pp">Sua equipe atualiza o processo em um clique. O cliente recebe o aviso no próprio Hub, onde fica tudo concentrado.</p>
+    <div class="act">
+      <button class="btn" id="adv">Avançar fase</button>
+      <button class="btn alt" id="rec">Marcar documento recebido</button>
+      <button class="btn alt" id="reset">Recomeçar</button>
+    </div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="gain" id="gain"></div>
+  </section>
+</main>
+
+<style>
+.foot{background:#123a2c;color:#fff}
+.foot .in{max-width:1240px;margin:auto;padding:32px 20px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.foot h2{font-size:clamp(24px,3.4vw,34px);max-width:24ch}
+.foot p{margin:6px 0 0;opacity:.85}
+</style>
+<footer class="foot"><div class="in">
+  <div><h2 id="t-fh">Quer ver com o nome e as fases do seu escritório?</h2><p id="t-fp">Fale com o Rafael. Montamos a demo com a sua rotina.</p></div>
+  <div style="opacity:.85">VERO · Hub do Cliente</div>
+</div></footer>
+
+<script>
+{
+const T={
+pt:{hub:'Hub do Cliente · demonstração',h1:'Seu cliente vê o processo sozinho. Sua equipe para de responder "em que fase está?".',lead:'À esquerda, o portal como o cliente vê no celular. À direita, o painel do escritório: clique em "Avançar fase" e veja o aviso chegar ao cliente na hora.',note:'Escritório, cliente e processo fictícios, só para demonstração.',hi:'Olá, Mariana · Processo judicial nº 2026/1184',tabs:['Processo','Documentos','Prazos','Avisos'],ph:'Painel do escritório',pp:'Sua equipe atualiza o processo em um clique. O cliente recebe o aviso no próprio Hub, onde fica tudo concentrado.',adv:'Avançar fase',rec:'Marcar documento recebido',reset:'Recomeçar',fh:'Quer ver com o nome e as fases do seu escritório?',fp:'Fale com o Rafael. Montamos a demo com a sua rotina.',
+phase:'Fase atual',of:'de',done:'concluído',next:'Próximo passo',
+phases:['Análise da árvore genealógica','Coleta de certidões','Traduções e apostilamento','Ajuizamento da ação','Audiência marcada','Sentença','Transcrição no Comune'],
+nextStep:['Enviar dados dos antepassados','Aguardar certidões do Brasil e da Itália','Traduções em andamento','Aguardar data da audiência','Audiência em 18/03/2027, sem necessidade de comparecer','Sentença publicada: aguardar trânsito em julgado','Cidadania transcrita. Pode agendar o passaporte!'],
+docs:['Certidão de nascimento do antenato','Certidão de casamento do antenato','Certidão negativa de naturalização (CNN)','Traduções juramentadas','Procuração assinada','Certidão de nascimento da requerente'],
+st:{ok:'Recebido',an:'Em análise',pe:'Pendente'},send:'Enviar',
+dates:[['18/03','Audiência no Tribunal de Veneza','Representação pelo advogado; não precisa viajar'],['31/01','Prazo para enviar a procuração','Assinatura com firma reconhecida e apostila'],['15/02','Retorno das traduções','Feitas pelo tradutor juramentado do escritório']],
+msgs:[['Recebemos suas traduções juramentadas. Estão em análise pela equipe.','há 2 dias'],['Seu processo foi ajuizado no Tribunal de Veneza.','há 9 dias']],
+wa:'Hub do Cliente · novo aviso',waAdv:p=>`Mariana, seu processo avançou: ${p}. Veja os detalhes no portal.`,waDoc:d=>`Mariana, recebemos: ${d}. Obrigado!`,now:'agora',
+logAdv:p=>`Fase alterada para "${p}". Aviso enviado à cliente.`,logDoc:d=>`"${d}" marcado como recebido. Cliente avisada.`,logEnd:'Processo concluído nesta demo. Clique em Recomeçar.',logNone:'Todos os documentos já foram recebidos.',
+gain:[['Menos perguntas para a equipe','O cliente consulta o Hub em vez de mandar mensagem perguntando.'],['Aviso automático','Cada mudança de fase vira um aviso no Hub do cliente, sem digitar nada.'],['Documentos num só lugar','O cliente envia pelo portal e vê o que ainda falta.']]},
+it:{hub:'Hub del Cliente · demo',h1:'Il cliente vede la pratica da solo. Il vostro studio smette di rispondere "a che punto siamo?".',lead:'A sinistra, il portale come lo vede il cliente sul telefono. A destra, il pannello dello studio: cliccate "Avanza fase" e vedete l\'avviso arrivare subito al cliente.',note:'Studio, cliente e pratica fittizi, solo a scopo dimostrativo.',hi:'Buongiorno Mariana · Ricorso n. 2026/1184',tabs:['Pratica','Documenti','Scadenze','Avvisi'],ph:'Pannello dello studio',pp:'Lo studio aggiorna la pratica con un clic. Il cliente riceve l\'avviso nell\'Hub, dove trova tutto in un unico posto.',adv:'Avanza fase',rec:'Segna documento ricevuto',reset:'Ricomincia',fh:'Volete vederlo con il nome e le fasi del vostro studio?',fp:'Scrivete a Rafael. Prepariamo la demo sul vostro modo di lavorare.',
+phase:'Fase attuale',of:'di',done:'completato',next:'Prossimo passo',
+phases:['Analisi dell\'albero genealogico','Raccolta dei certificati','Traduzioni e apostille','Deposito del ricorso','Udienza fissata','Sentenza','Trascrizione in Comune'],
+nextStep:['Inviare i dati degli antenati','In attesa dei certificati dal Brasile e dall\'Italia','Traduzioni in corso','In attesa della data dell\'udienza','Udienza il 18/03/2027, senza bisogno di presenziare','Sentenza pubblicata: in attesa del passaggio in giudicato','Cittadinanza trascritta. Può prenotare il passaporto!'],
+docs:['Atto di nascita dell\'avo','Atto di matrimonio dell\'avo','Certificato di non naturalizzazione (CNN)','Traduzioni giurate','Procura firmata','Atto di nascita della ricorrente'],
+st:{ok:'Ricevuto',an:'In verifica',pe:'Mancante'},send:'Invia',
+dates:[['18/03','Udienza al Tribunale di Venezia','Rappresentanza dell\'avvocato; nessun viaggio necessario'],['31/01','Termine per inviare la procura','Firma autenticata e apostille'],['15/02','Consegna delle traduzioni','A cura del traduttore giurato dello studio']],
+msgs:[['Abbiamo ricevuto le traduzioni giurate. Sono in verifica.','2 giorni fa'],['Il ricorso è stato depositato al Tribunale di Venezia.','9 giorni fa']],
+wa:'Hub del Cliente · nuovo avviso',waAdv:p=>`Mariana, la pratica è avanzata: ${p}. I dettagli sono nel portale.`,waDoc:d=>`Mariana, abbiamo ricevuto: ${d}. Grazie!`,now:'adesso',
+logAdv:p=>`Fase cambiata in "${p}". Avviso inviato alla cliente.`,logDoc:d=>`"${d}" segnato come ricevuto. Cliente avvisata.`,logEnd:'Pratica conclusa in questa demo. Cliccate Ricomincia.',logNone:'Tutti i documenti sono già stati ricevuti.',
+gain:[['Meno domande allo studio','Il cliente consulta l\'Hub invece di scrivere per chiedere.'],['Avviso automatico','Ogni cambio di fase diventa un avviso nell\'Hub del cliente, senza scrivere nulla.'],['Documenti in un solo posto','Il cliente li carica nel portale e vede cosa manca.']]}
+};
+const start=()=>({lang:'pt',phase:3,docs:['ok','ok','ok','an','pe','pe'],msgs:[],unread:0,tab:'home'});
+let S=start();
+if(new URLSearchParams(location.search).get('lang')==='it')S.lang='it';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt;
+function toast(txt){const t=$('toast');t.innerHTML=`<b>${esc(T[S.lang].wa)}</b>${esc(txt)}`;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3800)}
+function view(){
+  const L=T[S.lang],v=$('view');
+  if(S.tab==='home'){
+    const n=L.phases.length,pct=Math.round(S.phase/(n-1)*100);
+    v.innerHTML=`<div class="prog"><div style="font-size:13px;color:var(--mut)">${L.phase} · ${S.phase+1} ${L.of} ${n}</div><b>${esc(L.phases[S.phase])}</b><div class="bar"><i style="width:${pct}%"></i></div><div style="font-size:13px;color:var(--mut)">${pct}% ${L.done}</div><div style="margin-top:10px;font-size:14px"><b style="font-size:14px">${L.next}:</b> ${esc(L.nextStep[S.phase])}</div></div><ol class="steps">${L.phases.map((p,i)=>`<li class="${i<S.phase?'done':i===S.phase?'now':'todo'}"><div class="dot">${i<S.phase?'✓':i+1}</div><span>${esc(p)}</span></li>`).join('')}</ol>`;
+  }else if(S.tab==='docs'){
+    v.innerHTML=L.docs.map((d,i)=>`<div class="row"><span>${esc(d)}</span>${S.docs[i]==='pe'?`<button class="up" data-up="${i}">${L.send}</button>`:`<span class="st s-${S.docs[i]}">${L.st[S.docs[i]]}</span>`}</div>`).join('');
+  }else if(S.tab==='dates'){
+    v.innerHTML=L.dates.map(d=>`<div class="dl"><b>${d[0]}</b><div>${esc(d[1])}<small>${esc(d[2])}</small></div></div>`).join('');
+  }else{
+    S.unread=0;
+    v.innerHTML=[...S.msgs.map(m=>[m,L.now,1]),...L.msgs].map(m=>`<div class="msg${m[2]?' new':''}">${esc(m[0])}<time>${esc(m[1])}</time></div>`).join('');
+  }
+  ['home','docs','dates','msgs'].forEach((k,i)=>{const b=$('tab-'+k);b.setAttribute('aria-selected',S.tab===k);b.innerHTML=esc(L.tabs[i])+(k==='msgs'&&S.unread?`<span class="badge">${S.unread}</span>`:'')});
+}
+function render(){
+  const L=T[S.lang];document.documentElement.lang=S.lang;
+  $('l-pt').setAttribute('aria-pressed',S.lang==='pt');$('l-it').setAttribute('aria-pressed',S.lang==='it');
+  for(const k of['hub','h1','lead','note','hi','ph','pp','fh','fp'])$('t-'+k).textContent=L[k];
+  $('adv').textContent=L.adv;$('rec').textContent=L.rec;$('reset').textContent=L.reset;
+  $('adv').disabled=S.phase>=L.phases.length-1;
+  $('gain').innerHTML=L.gain.map(g=>`<div><b>${esc(g[0])}</b><span>${esc(g[1])}</span></div>`).join('');
+  view();
+}
+function notify(text){S.msgs.unshift(text);if(S.tab!=='msgs')S.unread++;toast(text)}
+$('adv').addEventListener('click',()=>{const L=T[S.lang];if(S.phase>=L.phases.length-1){$('log').textContent=L.logEnd;return}S.phase++;const p=L.phases[S.phase];notify(L.waAdv(p));$('log').textContent=L.logAdv(p);render()});
+function receive(i){const L=T[S.lang];S.docs[i]='ok';notify(L.waDoc(L.docs[i]));$('log').textContent=L.logDoc(L.docs[i]);render()}
+$('rec').addEventListener('click',()=>{const i=S.docs.findIndex(d=>d!=='ok');if(i<0){$('log').textContent=T[S.lang].logNone;return}receive(i)});
+$('view').addEventListener('click',e=>{const b=e.target.closest('[data-up]');if(b){S.docs[+b.dataset.up]='an';render()}});
+$('reset').addEventListener('click',()=>{const l=S.lang;S=start();S.lang=l;$('log').textContent='';render()});
+['home','docs','dates','msgs'].forEach(k=>$('tab-'+k).addEventListener('click',()=>{S.tab=k;view()}));
+$('l-pt').addEventListener('click',()=>{S.lang='pt';S.msgs=[];S.unread=0;render()});
+$('l-it').addEventListener('click',()=>{S.lang='it';S.msgs=[];S.unread=0;render()});
+render();
+}
+</script>
+</body>
+</html>
