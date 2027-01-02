@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistente de agenda no WhatsApp · Demo</title>
+<style>
+:root{--bg:#f7f3ee;--ink:#15120f;--mut:#6f665e;--gold:#b8924a;--gold2:#f1e6cf;--line:#e7ddd1;--card:#fff;--wa:#0b141a;--wa2:#1f2c34;--me:#005c4b;--them:#202c33}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.hero{background:#121010;color:#f4ede2}
+.hero .in{max-width:1240px;margin:auto;padding:34px 22px 30px;display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;justify-content:space-between}
+.hero small{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(28px,4.4vw,46px);line-height:1.12;margin:8px 0 10px;max-width:20ch}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:#cfc5b8;margin:0;max-width:58ch}
+.tour{background:var(--gold);color:#15120f;border:0;border-radius:999px;padding:14px 22px;font:inherit;font-weight:700;cursor:pointer;min-height:48px;white-space:nowrap}
+.kpis{max-width:1240px;margin:-18px auto 0;padding:0 22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 10px 24px -18px rgba(0,0,0,.35)}
+.kpi b{display:block;font-family:Georgia,serif;font-size:32px;font-weight:400;line-height:1.1;transition:color .3s}
+.kpi b.up{color:var(--gold)}
+.kpi span{font-size:13px;color:var(--mut)}
+main{max-width:1240px;margin:auto;padding:26px 22px 10px;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.phone{background:var(--wa);border:10px solid #111;border-radius:38px;overflow:hidden;max-width:360px;width:100%;margin:auto;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.ptop{background:var(--wa2);color:#e9edef;display:flex;align-items:center;gap:10px;padding:13px 14px}
+.av{width:38px;height:38px;border-radius:50%;background:#111;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:14px}
+.ptop b{display:block;font-size:15px}.ptop span{font-size:12px;color:#8696a0}
+.chat{height:560px;overflow-y:auto;padding:14px 10px;display:flex;flex-direction:column;gap:7px}
+.sys{align-self:center;background:#182229;color:#8696a0;font-size:12px;padding:5px 10px;border-radius:8px;text-align:center;max-width:92%}
+.sys.note{background:#2a2414;color:#e8d4a6}
+.m{max-width:84%;padding:7px 10px 18px;border-radius:9px;color:#e9edef;font-size:14.5px;position:relative;white-space:pre-line;animation:in .25s ease}
+.m time{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#8696a0}
+.a time::after{content:" ✓✓";color:#53bdeb}
+.c{align-self:flex-start;background:var(--them)}
+.a{align-self:flex-end;background:var(--me)}
+.a .tag{display:block;font-size:11px;color:#7fe0c8;margin-bottom:2px}
+.typing{align-self:flex-end;background:var(--me);color:#cfe;padding:8px 12px;border-radius:9px;font-size:13px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.right{display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h2{font-family:Georgia,serif;font-weight:400;font-size:22px;margin:0 0 4px}
+.card p.s{color:var(--mut);margin:0 0 14px;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.steps button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fbf8f4;border:1px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer;font:inherit;color:inherit;min-height:48px}
+.steps button[aria-pressed=true]{border-color:var(--gold);background:var(--gold2)}
+.steps .n{flex:none;width:24px;height:24px;border-radius:50%;background:#15120f;color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:12px}
+.steps b{display:block;font-size:14px}.steps span{color:var(--mut);font-size:12.5px}
+.lang{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}
+.lang button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer;min-height:38px;color:var(--ink)}
+.lang button[aria-pressed=true]{background:#15120f;color:#f4ede2;border-color:#15120f}
+.cal{display:grid;grid-template-columns:44px repeat(6,minmax(0,1fr));gap:3px;font-size:12px}
+.cal .h{text-align:center;font-weight:700;color:var(--mut);padding:4px 0}
+.cal .t{color:var(--mut);text-align:right;padding-right:6px;line-height:26px}
+.slot{height:26px;border-radius:6px;background:#f6f1ea;border:1px solid #efe6da;display:flex;align-items:center;padding:0 6px;overflow:hidden;white-space:nowrap;font-size:11px;transition:background .4s,border-color .4s}
+.slot.you{background:#e9e4dd;color:#7a7068}
+.slot.bot{background:var(--gold2);border-color:var(--gold);color:#5b4618;font-weight:600;animation:pop .6s ease}
+.slot.free{background:#eef6ef;border-color:#cfe5d3;color:#2e6b3c}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+footer{max-width:1240px;margin:8px auto 40px;padding:0 22px;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<section class="hero"><div class="in">
+  <div>
+    <small>Brazilian Beauty · Assistente de agenda</small>
+    <h1>Sua agenda <em>enchendo sozinha</em>, enquanto você atende.</h1>
+    <p>O assistente responde suas clientes no WhatsApp na hora, no idioma delas, marca só nos seus horários e traz de volta quem sumiu. Veja ao vivo.</p>
+  </div>
+  <button class="tour" id="tour">▶ Ver o tour completo</button>
+</div></section>
+
+<div class="kpis" aria-live="polite">
+  <div class="kpi"><b id="k0">0</b><span>respostas fora do horário</span></div>
+  <div class="kpi"><b id="k1">0</b><span>horários marcados pelo assistente</span></div>
+  <div class="kpi"><b id="k2">0</b><span>faltas evitadas com lembrete</span></div>
+  <div class="kpi"><b id="k3">0</b><span>clientes que voltaram</span></div>
+</div>
+
+<main>
+  <div class="phone" aria-label="Simulação do WhatsApp">
+    <div class="ptop"><div class="av">BB</div><div><b>Brazilian Beauty</b><span>online</span></div></div>
+    <div class="chat" id="chat"></div>
+  </div>
+  <div class="right">
+    <div class="card">
+      <h2>Escolha uma situação</h2>
+      <p class="s">Veja a conversa no celular e a sua agenda se atualizando.</p>
+      <div class="steps" id="steps"></div>
+      <div class="lang" role="group" aria-label="Idioma da cliente">Cliente:
+        <button data-l="it" aria-pressed="true">🇮🇹 italiana</button>
+        <button data-l="pt" aria-pressed="false">🇧🇷 brasileira</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Sua agenda da semana</h2>
+      <p class="s">Segunda a sábado, das 10h às 20h. O assistente só oferece horários livres.</p>
+      <div class="cal" id="cal"></div>
+      <div class="legend"><span><i style="background:#e9e4dd"></i>já marcado por você</span><span><i style="background:var(--gold2);border:1px solid var(--gold)"></i>marcado pelo assistente</span><span><i style="background:#eef6ef;border:1px solid #cfe5d3"></i>horário liberado</span></div>
+    </div>
+  </div>
+</main>
+<footer>Demonstração com dados fictícios. No seu assistente entram os seus serviços, horários, preços e o seu jeito de falar. Quando ele não sabe uma resposta, passa a conversa para você. · VERO</footer>
+
+<script>
+{
+const DAYS=['Seg','Ter','Qua','Qui','Sex','Sáb'],HRS=['10','11','12','13','14','15','16','17','18','19'];
+const BASE={'0-10':'Marta','0-14':'Sofia','1-15':'Elena','1-18':'Chiara','2-11':'Laura','2-16':'Paola','3-10':'Giada','3-14':'Bea','4-12':'Irene','4-15':'Sara','4-18':'Vale','5-11':'Fede','5-12':'Anna B.','5-15':'Lucia'};
+const STEP=[
+ {t:'Cliente escreve às 22h',d:'Você já fechou. Ele responde e marca.'},
+ {t:'Lembrete no dia anterior',d:'Ela não pode ir e remarca sozinha.'},
+ {t:'Cliente que sumiu volta',d:'5 semanas sem vir: recebe um convite.'},
+ {t:'Dúvidas antes de marcar',d:'"Dói? Quanto tempo de pelo?"'},
+ {t:'Você no comando',d:'Pergunta fora do padrão vai para você.'}];
+const C={it:{n:'Giulia'},pt:{n:'Ana'}};
+const S={
+it:[
+ [['sys','Sabato · 22:14'],['c','Ciao! Avete posto per una ceretta brasiliana la settimana prossima?','22:14'],['a','Ciao Giulia! 😊 Sì, per la ceretta brasiliana ho:\n• Martedì alle 11:00\n• Mercoledì alle 18:00\n• Sabato alle 10:00\nQuale preferisci?','22:14'],['c','Mercoledì alle 18','22:15'],['a','Perfetto, prenotato! ✨\nMercoledì alle 18:00 · ceretta brasiliana.\nTi mando un promemoria il giorno prima.','22:15',{book:'2-18',k:[1,1,0,0]}],['sys','📅 Aggiunto alla tua agenda',,'note']],
+ [['sys','Martedì · 10:00'],['a','Ciao Giulia! Ti ricordo il tuo appuntamento di domani, mercoledì, alle 18:00 per la ceretta brasiliana 💕\nConfermi?','10:00'],['c','Oddio, domani non riesco 😕','10:12'],['a','Nessun problema! Posso spostarti a:\n• Giovedì alle 12:00\n• Venerdì alle 17:00','10:12'],['c','Venerdì va benissimo','10:13'],['a','Fatto! Venerdì alle 17:00. A presto ✨','10:13',{move:['2-18','4-17'],k:[0,0,1,0]}],['sys','📅 Agenda aggiornata · mercoledì 18:00 di nuovo libero',,'note']],
+ [['sys','5 settimane dopo l\'ultima visita'],['a','Ciao Giulia! Sono passate 5 settimane dalla tua ultima ceretta 🌸\nTi prenoto un orario questa settimana?','11:00'],['c','Sì dai! Giovedì pomeriggio?','11:40'],['a','Giovedì ho libero alle 15:00 o alle 17:00. Quale preferisci?','11:40'],['c','Alle 17','11:41'],['a','Prenotato: giovedì alle 17:00 ✨','11:41',{book:'3-17',k:[0,1,0,1]}]],
+ [['sys','Domenica · 21:05'],['c','Ciao, è la prima volta… fa tanto male? E quanto devono essere lunghi i peli?','21:05'],['a','Ciao! Benvenuta 😊 È normale chiederlo: la prima volta si sente un po\' di più, poi molto meno.\nL\'ideale è avere circa 2–3 settimane di crescita (più o meno mezzo centimetro). Dura circa 40 minuti.','21:05'],['c','Ok! Sabato mattina c\'è posto?','21:07'],['a','Sabato ho libero alle 10:00. Te lo prenoto?','21:07'],['c','Sì grazie!','21:07'],['a','Prenotato: sabato alle 10:00 ✨\nTi mando un promemoria venerdì.','21:08',{book:'5-10',k:[1,1,0,0]}]],
+ [['sys','Giovedì · 13:20'],['c','Posso portare anche mia sorella insieme, lo stesso giorno? Fate uno sconto?','13:20'],['a','Bella idea! Per gli sconti preferisco far rispondere direttamente lei, così ti dà l\'informazione giusta. Ti scrive a breve 💕','13:20'],['sys','🔔 Notifica per te: "Giulia chiede uno sconto per due persone". Rispondi tu quando vuoi.',,'note']]
+],
+pt:[
+ [['sys','Sábado · 22:14'],['c','Oi! Tem horário pra ceretta brasileira semana que vem?','22:14'],['a','Oi, Ana! 😊 Tenho sim:\n• Terça às 11h\n• Quarta às 18h\n• Sábado às 10h\nQual fica melhor?','22:14'],['c','Quarta às 18h','22:15'],['a','Perfeito, marcado! ✨\nQuarta às 18h · ceretta brasileira.\nTe mando um lembrete um dia antes.','22:15',{book:'2-18',k:[1,1,0,0]}],['sys','📅 Adicionado na sua agenda',,'note']],
+ [['sys','Terça · 10:00'],['a','Oi, Ana! Passando para lembrar do seu horário amanhã, quarta, às 18h para a ceretta 💕\nConfirma?','10:00'],['c','Ai, amanhã não vou conseguir 😕','10:12'],['a','Sem problema! Posso passar para:\n• Quinta às 12h\n• Sexta às 17h','10:12'],['c','Sexta tá ótimo','10:13'],['a','Feito! Sexta às 17h. Até lá ✨','10:13',{move:['2-18','4-17'],k:[0,0,1,0]}],['sys','📅 Agenda atualizada · quarta 18h liberada',,'note']],
+ [['sys','5 semanas depois da última visita'],['a','Oi, Ana! Já faz 5 semanas da sua última ceretta 🌸\nQuer que eu reserve um horário esta semana?','11:00'],['c','Quero! Quinta à tarde?','11:40'],['a','Quinta tenho às 15h ou às 17h. Qual prefere?','11:40'],['c','17h','11:41'],['a','Marcado: quinta às 17h ✨','11:41',{book:'3-17',k:[0,1,0,1]}]],
+ [['sys','Domingo · 21:05'],['c','Oi, é minha primeira vez… dói muito? E o pelo tem que estar de que tamanho?','21:05'],['a','Oi! Seja bem-vinda 😊 Na primeira vez incomoda um pouco mais, depois fica bem mais tranquilo.\nO ideal é ter umas 2 a 3 semanas de crescimento (mais ou menos meio centímetro). Dura uns 40 minutos.','21:05'],['c','Ok! Sábado de manhã tem?','21:07'],['a','Sábado tenho às 10h. Posso marcar?','21:07'],['c','Pode sim!','21:07'],['a','Marcado: sábado às 10h ✨\nTe mando um lembrete na sexta.','21:08',{book:'5-10',k:[1,1,0,0]}]],
+ [['sys','Quinta · 13:20'],['c','Posso levar minha irmã junto, no mesmo dia? Tem desconto?','13:20'],['a','Que ótima ideia! Sobre desconto, prefiro que ela mesma te responda, para te passar certinho. Ela já te escreve 💕','13:20'],['sys','🔔 Aviso para você: "Ana pergunta desconto para duas pessoas". Responda quando puder.',,'note']]
+]};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L='it',cur=0,tk=0,tourOn=false,book={},freed={},K=[0,0,0,0];
+$('steps').innerHTML=STEP.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===0}"><span class="n">${i+1}</span><span><b>${s.t}</b><span>${s.d}</span></span></button>`).join('');
+function cal(){let h='<div></div>'+DAYS.map(d=>`<div class="h">${d}</div>`).join('');
+ HRS.forEach(hr=>{h+=`<div class="t">${hr}h</div>`;for(let d=0;d<6;d++){const k=d+'-'+hr;
+  if(book[k])h+=`<div class="slot bot">✨ ${esc(book[k])}</div>`;else if(freed[k])h+=`<div class="slot free">livre</div>`;else if(BASE[k])h+=`<div class="slot you">${BASE[k]}</div>`;else h+='<div class="slot"></div>'}});
+ $('cal').innerHTML=h}
+function kp(add){add.forEach((v,i)=>{if(!v)return;K[i]+=v;const b=$('k'+i);b.textContent=K[i];b.classList.add('up');setTimeout(()=>b.classList.remove('up'),900)})}
+function fx(o){if(!o)return;const n=C[L].n;
+ if(o.book){book[o.book]=n;delete freed[o.book]}
+ if(o.move){delete book[o.move[0]];freed[o.move[0]]=1;book[o.move[1]]=n}
+ if(o.k)kp(o.k);cal()}
+function el(m){const d=document.createElement('div');
+ if(m[0]==='sys'){d.className='sys'+(m[3]?' note':'');d.textContent=m[1]}
+ else{d.className='m '+m[0];d.innerHTML=(m[0]==='a'?'<span class="tag">Assistente</span>':'')+esc(m[1])+'<time>'+m[2]+'</time>'}
+ return d}
+function play(i,done){cur=i;const t=++tk;$('chat').innerHTML='';const msgs=S[L][i];let k=0;
+ document.querySelectorAll('#steps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==i));
+ const ch=$('chat');
+ const next=()=>{if(t!==tk)return;if(k>=msgs.length){done&&setTimeout(()=>t===tk&&done(),1400);return}const m=msgs[k++];
+  if(m[0]==='a'){const ty=document.createElement('div');ty.className='typing';ty.textContent='digitando…';ch.appendChild(ty);ch.scrollTop=1e6;
+   setTimeout(()=>{if(t!==tk)return;ty.remove();ch.appendChild(el(m));ch.scrollTop=1e6;fx(m[3]);setTimeout(next,1000)},850)}
+  else{ch.appendChild(el(m));ch.scrollTop=1e6;setTimeout(next,m[0]==='sys'?600:1150)}};
+ next()}
+function reset(){book={};freed={};K=[0,0,0,0];[0,1,2,3].forEach(i=>$('k'+i).textContent=0);cal()}
+document.querySelectorAll('#steps button').forEach(b=>b.addEventListener('click',()=>{tourOn=false;$('tour').textContent='▶ Ver o tour completo';play(+b.dataset.s)}));
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;document.querySelectorAll('.lang button').forEach(x=>x.setAttribute('aria-pressed',x===b));reset();play(cur)}));
+$('tour').addEventListener('click',()=>{if(tourOn){tourOn=false;tk++;$('tour').textContent='▶ Ver o tour completo';return}
+ tourOn=true;$('tour').textContent='■ Parar o tour';reset();
+ const go=i=>{if(!tourOn)return;if(i>=S[L].length){tourOn=false;$('tour').textContent='↻ Ver de novo';return}play(i,()=>go(i+1))};go(0)});
+cal();play(0);
+}
+</script>
+</body>
+</html>
